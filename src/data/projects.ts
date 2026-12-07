@@ -525,7 +525,7 @@ export const projects: Project[] = [
       },
     },
     screens: 3,
-    previewImage: "/screens/превью_слабаем.png",
+    previewImage: "/screens/slabaem-public-home-wide.webp",
     caseStudy: {
       context: [
         "Продукт — сервис для поиска музыкантов и музыкальных групп.",

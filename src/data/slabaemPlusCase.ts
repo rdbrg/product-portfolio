@@ -3,9 +3,9 @@ export const slabaemStudy = {
     example: "Из заметки музыканта в объявление",
     fields: "Санкт-Петербург · Собираю группу · Барабаны и вокал",
     noteLabel: "Заметка автора", note: "репа раз в неделю, есть демка. лучше на севере города",
-    draftLabel: "Пример AI-черновика", title: "Ищу барабанщика и вокалиста в Петербурге",
-    body: "Собираю группу. Хочу репетировать раз в неделю, удобнее на севере города. Есть демка, могу скинуть. Если тебе подходит, напиши!",
-    open: "Посмотреть форму генерации", materials: "Экраны сервиса и подписки Plus", close: "Закрыть",
+    draftLabel: "Что предложил ИИ", title: "Собираю новую группу в Санкт-Петербурге",
+    body: "Ищу музыкантов для создания новой группы. Нужны барабанщик и вокалист. Основная идея – совместные репетиции раз в неделю. У нас есть демо-запись для ознакомления. Будет здорово, если вы находитесь на севере Санкт-Петербурга, так как это облегчит встречи. Если вам интересно, пишите, обсудим детали.",
+    open: "Открыть черновик в форме", materials: "Экраны сервиса и подписки Plus", close: "Закрыть",
     chapters: [
       { title: "Почему черновик, а не чат", paragraphs: [
         "В «Слабаем!» музыканты публикуют объявления, чтобы найти группу или пополнить состав. В форме уже есть город, категория, инструменты и жанры. Просить человека повторять всё это в запросе к ИИ не имело смысла.",
@@ -13,7 +13,7 @@ export const slabaemStudy = {
       ] },
       { title: "Последнее слово за музыкантом", paragraphs: [
         "Черновик появляется в той же форме, где автор написал бы объявление сам. Можно поправить тон, убрать лишнее и проверить, не превратил ли ИИ пожелание в обязательное условие. Например, «удобнее на севере» и «репетируем только на севере» привлекут разных людей.",
-        "На одной открытой форме доступны три генерации. Следующая заменяет предыдущий вариант. Кнопка генерации не публикует объявление: автор сам решает, какой текст попадёт в ленту.",
+        "В одной форме можно запросить три варианта. Новый текст сначала появляется в предпросмотре, а не поверх авторского. «Применить» переносит его в поля объявления, «Оставить мой текст» закрывает вариант без изменений. Публикация остаётся отдельным шагом.",
       ] },
       { title: "За что платят в Plus", paragraphs: [
         "Музыкант без подписки может написать объявление сам, опубликовать его и получить отклики. В Plus я предложил помощь с текстом и инструменты для тех, кто ведёт несколько поисков: больше объявлений, до десяти фото в каждом и ежедневную подборку по сохранённым запросам.",
@@ -29,9 +29,9 @@ export const slabaemStudy = {
     example: "From a musician’s note to a listing",
     fields: "St Petersburg · Starting a band · Drums and vocals",
     noteLabel: "Author’s note", note: "practice once a week, got a demo. north side would be easier",
-    draftLabel: "Example AI draft", title: "Looking for a drummer and a singer in St Petersburg",
-    body: "I’m putting a band together. I’d like to rehearse once a week, ideally on the north side. I’ve got a demo I can send over. Drop me a line if that works for you!",
-    open: "View the drafting form", materials: "Product screens and Plus subscription", close: "Close",
+    draftLabel: "What the AI suggested", title: "Starting a new band in St Petersburg",
+    body: "I’m looking for musicians to start a new band. We need a drummer and a singer. The idea is to rehearse together once a week. We have a demo you can listen to. It would be great if you live in the north of St Petersburg, as that would make it easier to meet up. If you’re interested, send me a message and we can talk about the details.",
+    open: "See the preview in the listing form", materials: "Product screens and Plus subscription", close: "Close",
     chapters: [
       { title: "Why a draft rather than a chat?", paragraphs: [
         "Musicians use Slabaem! to join a band or find someone for their lineup. By the time they start writing, the form already knows the city, category, instruments and genres. Making them repeat those details in a prompt would add work.",
@@ -39,7 +39,7 @@ export const slabaemStudy = {
       ] },
       { title: "The musician has the final say", paragraphs: [
         "The draft appears in the same form the author would use to write a listing by hand. They can adjust the tone, cut a line or check that the AI did not turn a preference into a requirement. ‘The north side would be easier’ invites different replies from ‘we only rehearse on the north side’.",
-        "An open form allows up to three generations. Generating again replaces the previous suggestion. It does not post anything: the author decides what goes into the feed.",
+        "The author can request three versions per form. A new version appears in a preview without overwriting the original. Apply copies the suggestion into the listing fields; Keep my text dismisses it without changes. Publishing is a separate step.",
       ] },
       { title: "What Plus pays for", paragraphs: [
         "Free members can write a listing themselves, publish it and hear back from other musicians. Plus adds writing assistance and tools for people running several searches: more listings, up to ten photos per listing and daily updates on saved searches.",
@@ -53,47 +53,32 @@ export const slabaemStudy = {
   },
 };
 
-export const draftForm = { file: "результат AI помогает быстрее получить заголовок и описание для редактирования.png", ru: "Форма объявления с AI-черновиком", en: "Listing form with AI drafting" };
-
 const screen = (file: string, ru: string, en: string) => ({ file, ru, en });
+export const draftForm = screen("slabaem-ai-preview.webp", "Предпросмотр: применить или оставить свой текст", "Preview: apply the suggestion or keep your text");
 
 export const slabaemMaterials = [
-  { ru: "Объявление: от формы до ленты", en: "From the listing form to the feed", screens: [
+  { ru: "От заметки до объявления", en: "From a note to a listing", screens: [
+    screen("slabaem-ai-context.webp", "Город, категория и состав группы", "City, category and open roles"),
+    screen("slabaem-ai-note.webp", "Что важно упомянуть: заметка музыканта", "Details to include: the musician’s note"),
     draftForm,
-    screen("Скрин 1 главная страница или общий экран «Слабаем!»..png", "Главная страница", "Home page"),
-    screen("Скрин 2 лентакаталог объявлений..png", "Лента объявлений", "Listing feed"),
-    screen("Скрин 3 экран карточки объявления..png", "Опубликованное объявление", "Published listing"),
-    screen("Скрин 6 форма создания объявления у Free с лимитом фото 3..png", "Форма бесплатной публикации", "Free listing form"),
+    screen("slabaem-ai-applied.webp", "Заголовок и текст после применения", "Editable title and body after applying"),
   ] },
-  { ru: "Подписка и оплата", en: "Plans and payments", screens: [
+  { ru: "Поиск музыкантов и объявления", en: "Finding musicians and managing listings", screens: [
+    screen("slabaem-public-home-wide.webp", "Главная: найти музыкантов или разместить объявление", "Home: find musicians or post a listing"),
+    screen("slabaem-public-home-cover.webp", "Поиск на узком экране", "Search on a narrower screen"),
+    screen("slabaem-flow-public-listing.webp", "Опубликованное объявление: поиск басиста", "Published listing: looking for a bassist"),
+    screen("slabaem-flow-my-publications.webp", "Мои объявления: активный, приостановленный и завершённый поиск", "My listings: active, paused and completed searches"),
+    screen("slabaem-flow-paused-listing-mobile.webp", "Поиск на паузе: вид с телефона", "Paused listing on mobile"),
+  ] },
+  { ru: "Сохранённые поиски", en: "Saved searches", screens: [
+    screen("slabaem-flow-first-radar.webp", "Как настроить первый радар", "Setting up the first search radar"),
+    screen("slabaem-flow-saved-radars.webp", "Мои радары: частота уведомлений и пауза", "My radars: notification frequency and pause"),
+  ] },
+  { ru: "От бесплатной формы к Plus", en: "From the free form to Plus", screens: [
+    screen("slabaem-ai-free.webp", "Предложение Plus в бесплатной форме", "Plus offer in the free listing form"),
+    screen("slabaem-public-plus-plans.webp", "Выбор срока подписки", "Choosing a subscription term"),
+    screen("slabaem-public-free-plus-comparison.webp", "Сравнение Free и Plus", "Free and Plus compared"),
+    screen("slabaem-public-plus-faq.webp", "Окончание подписки и условия продвижения", "Expiry and promotion terms"),
     screen("cjm-free-to-plus.jpg", "Карта перехода с Free на Plus", "Free-to-Plus journey map"),
-    screen("Скрин 4 экран тарифов.png", "Тарифы", "Plans"),
-    screen("Скрин 5 экран, где виден Plus-логотип или Plus-состояние пользователя..png", "Статус Plus", "Plus status"),
-    screen("Скрин 9 экран подписки с формулировкой преимуществ без обещаний топа.png", "Условия подписки", "Subscription terms"),
-    screen("Скрин 10 пример спокойного upsell-сообщения в интерфейсе..png", "Предложение подписки", "Subscription offer"),
-    screen("Скрин 11 обзор преимуществ Plus для активных пользователей сервиса.png", "Возможности Plus", "Plus features"),
-    screen("Скрин 12 сравнение Free и Plus.png", "Сравнение Free и Plus", "Free and Plus compared"),
-    screen("Скрин 13 активная Plus-подписка в интерфейсе как подтверждение оплаченного состояния.png", "Активная подписка", "Active subscription"),
-    screen("Скрин 37 платежная воронка помогает найти потери между стартом оплаты и успешной покупкой.png", "Платёжная воронка", "Payment funnel"),
-  ] },
-  { ru: "Публикация и редактирование", en: "Publishing and editing", screens: [
-    screen("Скрин 7 экран с ограничением по количеству опубликованных объявлений..png", "Лимит бесплатных публикаций", "Free publication limit"),
-    screen("Скрин 14 список объявлений во Free-версии, где пользователь приближается к лимиту.png", "Объявления автора во Free", "Author’s free listings"),
-    screen("Скрин 15 ограничение на публикации объясняет причину блокировки следующего объявления.png", "Достигнут лимит объявлений", "Listing limit reached"),
-    screen("Скрин 16 Plus снимает лимит и позволяет вести несколько поисков параллельно.png", "Параллельные поиски", "Parallel searches"),
-    screen("upsell при редактировании объясняет, что Plus снимает ограничение 3 днями.png", "Редактирование после трёх дней", "Editing after three days"),
-    screen("upsell появляется при лимите объявлений и связывает Plus с конкретной задачей.png", "Предложение Plus при публикации", "Plus offer while publishing"),
-    screen("Скрин 17 счетчик фото во Free-версии заранее показывает доступный лимит.png", "Счётчик фото во Free", "Free photo counter"),
-    screen("Скрин 18 увеличенный лимит Plus помогает подробнее показать проект или инструмент.png", "Фото в Plus", "Plus photo allowance"),
-    screen("Скрин 19 объявление с большим количеством фото повышает доверие к автору.png", "Галерея объявления", "Listing photo gallery"),
-  ] },
-  { ru: "Лента и сохранённые поиски", en: "Feed and saved searches", screens: [
-    screen("Скрин 20 Free-интерфейс с рекламным блоком показывает источник визуального шума.png", "Реклама в ленте Free", "Ads in the free feed"),
-    screen("Скрин 21 Plus-версия убирает рекламу и делает частое использование спокойнее.png", "Лента Plus без рекламы", "Ad-free Plus feed"),
-    screen("Скрин 22 собственный закреп остается видимым, чтобы пользователь контролировал продвижение.png", "Закреп автора", "Author’s pinned listing"),
-    screen("Скрин 8 экран сохраненных поисковрадаров у Free..png", "Сохранённый поиск", "Saved search"),
-    screen("Скрин 23 Free-лимит на сохраненные поиски показывает базовые возможности радаров.png", "Радар во Free", "Free search radar"),
-    screen("Скрин 24 Plus расширяет количество радаров для нескольких параллельных запросов.png", "Радары в Plus", "Plus search radars"),
-    screen("Скрин 25 digest-уведомление возвращает пользователя без необходимости вручную проверять сайт.png", "Подборка по поиску", "Saved search digest"),
   ] },
 ];
