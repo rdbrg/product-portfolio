@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { MockProjectPreview } from "@/components/MockProjectPreview";
 import { RandomEmojiSet } from "@/components/RandomEmojiSet";
+import { personalProjects } from "@/data/personalProjects";
 import { productProjects } from "@/data/projects";
 import { useLanguage } from "@/lib/language";
 import { withBasePath } from "@/lib/paths";
@@ -34,6 +36,10 @@ const content = {
       link: "Читать Rodberg Design",
     },
     casesTitle: "Продуктовые кейсы",
+    personalProjects: {
+      eyebrow: "Некоммерческие эксперименты",
+      title: "Личные проекты с ИИ",
+    },
     experienceTitle: "Опыт",
     finalBefore: "Открыт к",
     finalAccent1: "роли Senior Product Designer",
@@ -100,6 +106,10 @@ const content = {
       link: "Read Rodberg Design",
     },
     casesTitle: "Product cases",
+    personalProjects: {
+      eyebrow: "Non-commercial experiments",
+      title: "Personal AI projects",
+    },
     experienceTitle: "Experience",
     finalBefore: "Open to a",
     finalAccent1: "Senior Product Designer role",
@@ -170,6 +180,22 @@ export default function Home() {
               <MockProjectPreview project={project} size="wide" />
               <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-white/75 sm:mt-6 sm:text-lg sm:leading-relaxed">{project.caseSummary[language]}</p>
             </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="personal-ai-projects" aria-labelledby="personal-ai-heading" className="max-w-5xl scroll-mt-24">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/60">{t.personalProjects.eyebrow}</p>
+        <h2 id="personal-ai-heading" className="mt-2 text-xl font-medium tracking-tight sm:text-2xl">{t.personalProjects.title}</h2>
+        <div className="mt-4 grid gap-2 md:grid-cols-3 md:gap-3">
+          {personalProjects.map((project) => (
+            <Link key={project.slug} href={`/experiments/${project.slug}`} className="group block rounded-xl border border-white/15 px-4 py-3 transition hover:border-white/35 hover:bg-white/5 focus-visible:outline-purple">
+              <h3 className="flex items-baseline justify-between gap-3 text-base font-semibold">
+                {project[language].title}
+                <span aria-hidden="true" className="shrink-0 text-white/50 group-hover:text-white">→</span>
+              </h3>
+              <p className="mt-1 text-sm leading-snug text-white/65">{project[language].summary}</p>
+            </Link>
           ))}
         </div>
       </section>
