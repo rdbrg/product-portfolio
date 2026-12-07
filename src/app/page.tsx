@@ -2,33 +2,21 @@
 
 import Image from "next/image";
 import { MockProjectPreview } from "@/components/MockProjectPreview";
-import { ProjectCarousel } from "@/components/ProjectCarousel";
 import { RandomEmojiSet } from "@/components/RandomEmojiSet";
-import { otherProjects, productProjects } from "@/data/projects";
+import { productProjects } from "@/data/projects";
 import { useLanguage } from "@/lib/language";
 import { withBasePath } from "@/lib/paths";
 
 const content = {
   ru: {
     hero: {
-      before: "Я — Вадим Родберг, Senior Product Designer. 7 лет проектирую и развиваю",
-      accent: "B2B, enterprise- и e-commerce-продукты",
+      name: "Вадим Родберг",
+      before: "Проектирую продукты, где ИИ помогает,",
+      accent: "а решает человек.",
+      detail: "7 лет в продуктовом дизайне: B2B, внутренние сервисы и e-commerce. Определяю, что можно автоматизировать, где нужна проверка человеком и как узнать, помогла ли функция в реальной задаче.",
+      link: "Смотреть кейсы",
     },
-    companies: ["ROSSKO", "Базис Телеком", "Ароматный мир"],
-    statement: {
-      line1Before: "Проектирую",
-      line1Accent1: "сложные продукты",
-      line1Middle: "веду их",
-      line1Accent2: "от discovery до запуска",
-      line1After: "и развиваю",
-      line1Accent3: "по метрикам",
-      line2Before: "Влияю на",
-      line2Accent1: "roadmap и приоритеты,",
-      line2Middle: "синхронизирую",
-      line2Accent2: "бизнес и команду",
-      line2After: "и защищаю продуктовые решения",
-    },
-    skillsTitle: "Ключевые компетенции",
+    skillsTitle: "Как я работаю",
     channel: {
       eyebrow: "Telegram-канал",
       title: "Пишу о UX и продуктовой логике",
@@ -36,7 +24,6 @@ const content = {
       link: "Читать Rodberg Design",
     },
     casesTitle: "Продуктовые кейсы",
-    otherTitle: "Прочее",
     experienceTitle: "Опыт",
     finalBefore: "Открыт к",
     finalAccent1: "роли Senior Product Designer",
@@ -46,56 +33,46 @@ const content = {
     footerName: "Вадим Родберг, Senior Product Designer",
     footerMeta: "Россия, Санкт-Петербург · Русский — родной · Английский — A2",
     skills: [
-      "Продуктовая стратегия и системный UX",
-      "Влияние на roadmap, MVP и post-MVP",
-      "Фасилитация решений между бизнесом и командой",
-      "Защита решений перед руководством",
-      "UX-архитектура и сквозные сценарии",
-      "Исследования, эксперименты и метрики",
-      "Менторство дизайнеров",
-      "Спецификации и передача в разработку",
+      { title: "Начинаю с задачи", text: "Разбираю интервью и путь пользователя. С командой решаю, где нужен помощник, где достаточно подсказки, а какой шаг можно убрать совсем." },
+      { title: "Задаю границы автоматизации", text: "Проектирую не только удачный ответ: что спросить, если данных мало, кому передать сложный случай и как дать человеку проверить черновик до публикации." },
+      { title: "Проверяю, что изменилось", text: "Для генерации важна публикация после правок, а не нажатие кнопки. Для интернет-магазина сравниваю шаги до корзины в A/B-тесте." },
     ],
     experience: [
       {
         role: "Старший продуктовый дизайнер (System Design & UX)",
         company: "ROSSKO",
         period: "Февраль 2024 — Май 2026",
-        text: "Проектировал системную логику внутренних сервисов: связывал бизнес-правила, роли, статусы, ошибки и ограничения в сквозные сценарии и спецификации для разработки.",
+        text: "Спроектировал AI-помощника для работы с документами в 1С: от вопроса сотрудника до подсказки по регламенту или передачи специалисту. В основе диалогов были реальные процессы возврата, роли и статусы внутренних сервисов.",
       },
       {
         role: "Старший продуктовый дизайнер (UX / UI)",
         company: "Базис Телеком",
         period: "Август 2020 — Февраль 2024",
-        text: "Спроектировал с нуля три связанных пространства B2B-платформы, разделял MVP и post-MVP, проводил CustDev и связывал потребности покупателей, продавцов и внутренних команд.",
+        text: "Спроектировал B2B-маркетплейс, кабинет продавца и бэкофис. В начале 2024 года стал использовать ИИ для расшифровки интервью и подготовки черновиков гипотез и пользовательских историй.",
       },
       {
         role: "Продуктовый дизайнер (UX / UI)",
         company: "Ароматный мир",
         period: "Июнь 2019 — Август 2020",
-        text: "Улучшал ключевые точки e-commerce-воронки через анализ поведения, UX-гипотезы и A/B-тесты; сопровождал решения до релиза и оценки результата.",
+        text: "Переработал каталог и карточку товара: сделал заметнее цену, наличие и выбор магазина. Проверил в A/B-тесте, как изменения повлияли на добавление в корзину и переход к оформлению.",
+      },
+      {
+        role: "Основатель и продуктовый дизайнер",
+        company: "Слабаем! · собственный продукт",
+        period: "С 2023 года",
+        text: "Спроектировал и разработал сервис для музыкантов. В подписке Plus запустил AI-черновик объявления и отслеживал, сколько черновиков авторы редактируют и публикуют.",
       },
     ],
   },
   en: {
     hero: {
-      before: "I’m Vadim Rodberg, a Senior Product Designer. For 7 years, I have designed and developed",
-      accent: "B2B, enterprise, and e-commerce products",
+      name: "Vadim Rodberg",
+      before: "I design products where AI helps",
+      accent: "and people decide.",
+      detail: "Seven years in product design across B2B, internal tools and e-commerce. I decide what to automate, where people need to review the result and how to tell whether a feature helped them do the work.",
+      link: "Explore the cases",
     },
-    companies: ["ROSSKO", "Bazis Telecom", "Aromatny Mir"],
-    statement: {
-      line1Before: "I design",
-      line1Accent1: "complex products",
-      line1Middle: "taking them",
-      line1Accent2: "from discovery to launch",
-      line1After: "and improving them",
-      line1Accent3: "through metrics",
-      line2Before: "I influence",
-      line2Accent1: "roadmaps and priorities,",
-      line2Middle: "align",
-      line2Accent2: "business and delivery teams",
-      line2After: "and defend product decisions",
-    },
-    skillsTitle: "Senior responsibilities",
+    skillsTitle: "How I work",
     channel: {
       eyebrow: "Telegram channel",
       title: "I write about UX and product logic",
@@ -103,7 +80,6 @@ const content = {
       link: "Read Rodberg Design",
     },
     casesTitle: "Product cases",
-    otherTitle: "Other",
     experienceTitle: "Experience",
     finalBefore: "Open to a",
     finalAccent1: "Senior Product Designer role",
@@ -113,33 +89,34 @@ const content = {
     footerName: "Vadim Rodberg, Senior Product Designer",
     footerMeta: "Russia, Saint Petersburg · Russian — native · English — A2",
     skills: [
-      "Product strategy and systems UX",
-      "Roadmap, MVP, and post-MVP influence",
-      "Cross-functional decision facilitation",
-      "Executive stakeholder communication",
-      "UX architecture and end-to-end flows",
-      "Research, experiments, and metrics",
-      "Designer mentoring",
-      "Specifications and engineering handoff",
+      { title: "Start with the task", text: "I review interviews and map the user’s workflow. With the team, I decide where an assistant would help, where a hint is enough and which step we can remove entirely." },
+      { title: "Set limits on automation", text: "I design for more than a good answer: what to ask when details are missing, when to involve a specialist and how an author can check a draft before publishing." },
+      { title: "Measure what changed", text: "For a writing tool, I look at drafts people edit and publish, not clicks on Generate. For a store, I compare the steps leading to the cart in an A/B test." },
     ],
     experience: [
       {
         role: "Senior Product Designer (System Design & UX)",
         company: "ROSSKO",
         period: "February 2024 — May 2026",
-        text: "Designed the system logic of internal services, connecting business rules, roles, states, errors, and constraints into end-to-end flows and engineering-ready specifications.",
+        text: "Designed an AI assistant for employees handling documents in 1C. I mapped the return workflow, roles and statuses, then designed conversations that led to a specific check or a handoff to a specialist.",
       },
       {
         role: "Senior Product Designer (UX / UI)",
         company: "Bazis Telecom",
         period: "August 2020 — February 2024",
-        text: "Designed three connected B2B product spaces from scratch, scoped MVP and post-MVP work, ran CustDev, and aligned buyer, seller, and internal-team needs.",
+        text: "Designed the B2B marketplace, seller workspace and back office. In early 2024 I started using AI to transcribe interviews and draft hypotheses and user stories.",
       },
       {
         role: "Product Designer (UX / UI)",
         company: "Aromatny Mir",
         period: "June 2019 — August 2020",
-        text: "Improved key e-commerce funnel decisions through behavior analysis, UX hypotheses, and A/B tests; supported solutions through release and impact review.",
+        text: "Redesigned the catalogue and product page to make pricing, availability and store selection easier to find. Tested how the changes affected add-to-cart and checkout-start rates.",
+      },
+      {
+        role: "Founder and product designer",
+        company: "Slabaem! · independent product",
+        period: "2023 to present",
+        text: "Designed and built a service for musicians. I launched AI listing drafts in the Plus subscription and tracked how many drafts authors edited and published.",
       },
     ],
   },
@@ -154,47 +131,37 @@ export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden text-[#f5f2ee]">
       <div className="relative z-10">
-      <section className="relative min-h-screen px-5 pb-8 pt-28 sm:px-8 lg:px-12">
-        <div className="relative z-10 min-h-[calc(100vh-9rem)]">
-          <div className="max-w-[min(980px,70vw)] pt-12 sm:pt-16 lg:pt-20">
-            <h1 className="text-[clamp(1.75rem,3.25vw,3.15rem)] font-medium leading-[1.14] tracking-[-0.018em]">
-              {t.hero.before} <span className="inline align-baseline font-medium leading-[inherit] tracking-[inherit] text-[inherit] text-purple">{t.hero.accent}</span>
-            </h1>
-            <p className="mt-7 flex flex-wrap gap-x-4 gap-y-2 text-[clamp(1rem,1.2vw,1.25rem)] font-semibold text-white/35">
-              {t.companies.map((company, index) => (
-                <span key={company} className="opacity-60">
-                  {index > 0 ? "· " : ""}{company}
-                </span>
-              ))}
-            </p>
-          </div>
-
-          <div className="mt-12 w-full lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:w-auto">
-            <ProjectCarousel projects={productProjects} />
-          </div>
-        </div>
+      <section className="mx-auto max-w-[1800px] px-6 pb-12 pt-28 sm:px-10 sm:pb-16 sm:pt-36 lg:px-14">
+        <p className="mb-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm font-semibold tracking-wide sm:text-base">
+          <span>{t.hero.name}</span><span className="text-white/65">Senior Product Designer</span>
+        </p>
+        <h1 className="max-w-[22ch] text-balance text-[clamp(2.4rem,5vw,5rem)] font-medium leading-[1.03] tracking-[-0.045em]">
+          {t.hero.before} <span className="text-purple">{t.hero.accent}</span>
+        </h1>
+        <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-white/75 sm:text-xl">{t.hero.detail}</p>
+        <a href="#product-cases" className="mt-6 inline-flex items-center gap-2 border-b border-white/35 pb-1 font-semibold transition hover:border-purple focus-visible:outline-purple">{t.hero.link} <span aria-hidden="true">↓</span></a>
       </section>
 
-      <section className="relative mx-auto max-w-[1800px] px-6 py-14 sm:px-10 lg:px-14">
-        <h2 className="relative z-10 max-w-[1120px] text-[clamp(1.55rem,2.85vw,2.7rem)] font-medium leading-[1.23] tracking-[-0.014em]">
-          {t.statement.line1Before} <span className={accentClassName}>{t.statement.line1Accent1}</span>, {t.statement.line1Middle}{" "}
-          <span className={accentClassName}>{t.statement.line1Accent2}</span> {t.statement.line1After} <span className={accentClassName}>{t.statement.line1Accent3}</span>
-          <RandomEmojiSet seed="flow" />
-          <br />
-          <br />
-          {t.statement.line2Before} <span className={accentClassName}>{t.statement.line2Accent1}</span> {t.statement.line2Middle}{" "}
-          <span className={accentClassName}>{t.statement.line2Accent2}</span> {t.statement.line2After}
-          <RandomEmojiSet seed="metrics" />
-        </h2>
+      <section id="product-cases" className="mx-auto max-w-[1800px] scroll-mt-20 px-6 pb-12 sm:px-10 lg:px-14">
+        <h2 className="mb-6 border-t border-white/15 pt-6 text-[clamp(1.6rem,2.45vw,2.4rem)] font-normal tracking-tight">{t.casesTitle}</h2>
+        <div className="grid gap-x-7 gap-y-10 md:grid-cols-2">
+          {productProjects.map((project) => (
+            <article key={project.slug}>
+              <MockProjectPreview project={project} size="wide" />
+              <p className="mt-4 max-w-[64ch] text-base leading-relaxed text-white/75 sm:text-lg">{project.caseSummary[language]}</p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="mx-auto max-w-[1800px] px-6 py-16 sm:px-10 lg:px-14">
         <h2 className="mb-8 text-[clamp(1.6rem,2.45vw,2.35rem)] font-normal leading-none tracking-[-0.038em]">{t.skillsTitle}</h2>
-        <div className="flex flex-wrap gap-3">
+        <div className="grid gap-7 md:grid-cols-3">
           {t.skills.map((skill) => (
-            <span key={skill} className="rounded-full border border-white/15 px-5 py-3 text-lg font-semibold text-white/68">
-              {skill}
-            </span>
+            <div key={skill.title} className="border-t border-white/20 pt-5">
+              <h3 className="text-xl font-semibold tracking-tight">{skill.title}</h3>
+              <p className="mt-2 max-w-[48ch] leading-relaxed text-white/70">{skill.text}</p>
+            </div>
           ))}
         </div>
       </section>
@@ -226,28 +193,6 @@ export default function Home() {
             {t.channel.link} →
           </span>
         </a>
-      </section>
-
-      <section id="product-cases" className="mx-auto max-w-[1800px] px-6 py-20 sm:px-10 lg:px-14">
-        <div className="mb-12 flex items-end justify-between gap-6">
-          <h2 className="text-[clamp(1.6rem,2.45vw,2.4rem)] font-normal leading-none tracking-[-0.038em]">{t.casesTitle}</h2>
-        </div>
-        <div className="grid gap-7 lg:grid-cols-3">
-          {productProjects.map((project) => (
-            <MockProjectPreview key={project.slug} project={project} />
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1800px] px-6 py-20 sm:px-10 lg:px-14">
-        <div className="mb-12 flex items-end justify-between gap-6">
-          <h2 className="text-[clamp(1.6rem,2.45vw,2.4rem)] font-normal leading-none tracking-[-0.038em]">{t.otherTitle}</h2>
-        </div>
-        <div className="grid gap-7 lg:grid-cols-3">
-          {otherProjects.map((project) => (
-            <MockProjectPreview key={project.slug} project={project} />
-          ))}
-        </div>
       </section>
 
       <section className="mx-auto max-w-[1800px] px-6 py-20 sm:px-10 lg:px-14">

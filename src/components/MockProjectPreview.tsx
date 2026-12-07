@@ -11,20 +11,20 @@ type MockProjectPreviewProps = {
 
 const HOVER_LABELS: Record<string, { ru: string; en: string }> = {
   "rossko-enterprise-services": {
-    ru: "Системный enterprise UX",
-    en: "Enterprise systems UX",
+    ru: "AI-помощник для сотрудников",
+    en: "An AI assistant for employees",
   },
   "slabaem-musicians-platform": {
-    ru: "Монетизация стартапа",
-    en: "Startup monetization",
+    ru: "AI-черновик объявления для музыканта",
+    en: "AI listing drafts for musicians",
   },
   "basis-telecom-marketplace": {
-    ru: "B2B-маркетплейс с нуля",
-    en: "B2B marketplace from scratch",
+    ru: "ИИ в исследованиях B2B-маркетплейса",
+    en: "AI-assisted research for a B2B marketplace",
   },
   "aromatny-mir-ecommerce": {
-    ru: "Рост e-commerce конверсии",
-    en: "E-commerce conversion growth",
+    ru: "От каталога до корзины",
+    en: "From catalogue to cart",
   },
 };
 
@@ -33,14 +33,15 @@ export function MockProjectPreview({ project, size = "card" }: MockProjectPrevie
   const localizedProject = { ...project, ...(project.i18n?.[language] ?? {}) };
   const isHero = size === "hero";
   const isWide = size === "wide";
-  const previewImage = project.previewImage ?? (project.slug === "slabaem-musicians-platform" ? "/screens/превью_слабаем.png" : null);
+  const previewImage = project.previewImage;
   const hoverLabel = HOVER_LABELS[project.slug]?.[language];
 
   return (
       <Link
         href={`/projects/${project.slug}`}
+        aria-label={localizedProject.title}
         className={`group relative block overflow-hidden rounded-[1.75rem] bg-[#2f2f2f] transition duration-300 hover:-translate-y-1 hover:bg-[#383838] ${
-        isHero ? "aspect-[1.34/1] shadow-[0_26px_70px_rgba(0,0,0,0.42)]" : "aspect-[1.25/1]"
+        isHero ? "aspect-[1.34/1] shadow-[0_26px_70px_rgba(0,0,0,0.42)]" : isWide ? "aspect-[1.8/1]" : "aspect-[1.25/1]"
       }`}
     >
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,255,255,0.08),transparent_32%),linear-gradient(135deg,rgba(255,255,255,0.08),transparent)]" />
@@ -87,6 +88,12 @@ export function MockProjectPreview({ project, size = "card" }: MockProjectPrevie
           ))}
         </div>
       )}
+      {hoverLabel ? (
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/90 to-transparent px-6 pb-6 pt-16 text-white transition-opacity group-hover:opacity-0 group-focus-visible:opacity-0">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em]">{localizedProject.shortTitle}</p>
+          <p className="mt-1 text-xl font-semibold leading-tight sm:text-2xl">{hoverLabel}</p>
+        </div>
+      ) : null}
       <div className="absolute inset-0 z-20 bg-black/0 opacity-0 transition duration-300 group-hover:bg-black/55 group-hover:opacity-100 group-focus-visible:bg-black/55 group-focus-visible:opacity-100" />
       {hoverLabel ? (
         <div className="pointer-events-none absolute inset-6 z-30 flex items-center justify-center text-center opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
