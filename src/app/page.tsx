@@ -17,6 +17,16 @@ const content = {
       link: "Смотреть кейсы",
     },
     skillsTitle: "Как я работаю",
+    toolsTitle: "Инструменты в работе",
+    tools: [
+      { name: "Dovetail + ChatGPT", use: "В Dovetail отмечаю цитаты из интервью, с ChatGPT формулирую гипотезы для проверки." },
+      { name: "Miro AI", use: "Группирую стикеры после воркшопа. С командой превращаем темы в карту пути пользователя." },
+      { name: "Figma Agent + Figma Make", use: "С агентом собираю варианты экрана в Figma, а в Make проверяю, как сценарий работает в прототипе." },
+      { name: "Cursor + Figma MCP", use: "Подключаю макет к Cursor: агент берёт компоненты и отступы из Figma, я сверяю вёрстку с оригиналом." },
+      { name: "Maze + Amplitude", use: "В Maze вижу, на каком шаге люди застревают в прототипе. После запуска проверяю этот шаг в воронке Amplitude." },
+      { name: "Kaiten AI", use: "После дизайн-ревью получаю черновики задач из обсуждения. Уточняю критерии приёмки и переношу карточки на доску." },
+    ],
+    skillsIntro: "Самостоятельно веду дизайн продукта от идеи до запуска: формулирую концепцию, проектирую сценарии и собираю интерактивные прототипы. После релиза проверяю, как решением пользуются в работе.",
     channel: {
       eyebrow: "Telegram-канал",
       title: "Пишу о UX и продуктовой логике",
@@ -33,7 +43,7 @@ const content = {
     footerName: "Вадим Родберг, Senior Product Designer",
     footerMeta: "Россия, Санкт-Петербург · Русский — родной · Английский — A2",
     skills: [
-      { title: "Начинаю с задачи", text: "Разбираю интервью и путь пользователя. С командой решаю, где нужен помощник, где достаточно подсказки, а какой шаг можно убрать совсем." },
+      { title: "От гипотезы к интерфейсу", text: "В Базис Телеком ИИ помогал мне формулировать гипотезы по интервью. Для трёх рабочих мест маркетплейса я собрал общую дизайн-систему из 40+ компонентов." },
       { title: "Задаю границы автоматизации", text: "Проектирую не только удачный ответ: что спросить, если данных мало, кому передать сложный случай и как дать человеку проверить черновик до публикации." },
       { title: "Проверяю, что изменилось", text: "Для генерации важна публикация после правок, а не нажатие кнопки. Для интернет-магазина сравниваю шаги до корзины в A/B-тесте." },
     ],
@@ -73,6 +83,16 @@ const content = {
       link: "Explore the cases",
     },
     skillsTitle: "How I work",
+    toolsTitle: "Tools I use",
+    tools: [
+      { name: "Dovetail + ChatGPT", use: "I tag interview quotes in Dovetail and use ChatGPT to turn observations into hypotheses I can test." },
+      { name: "Miro AI", use: "I cluster sticky notes after a workshop, then map the user journey with the team." },
+      { name: "Figma Agent + Figma Make", use: "I explore screen layouts with the agent in Figma and use Make to try the flow in a working prototype." },
+      { name: "Cursor + Figma MCP", use: "I connect the design to Cursor so the agent can use components and spacing from Figma. I check the build against the original." },
+      { name: "Maze + Amplitude", use: "Maze shows me where people get stuck in a prototype. After launch, I check the same step in an Amplitude funnel." },
+      { name: "Kaiten AI", use: "I turn design review notes into draft tasks, refine the acceptance criteria and add the cards to the team board." },
+    ],
+    skillsIntro: "I take product design from an idea to launch: I shape the concept, map the flows and build interactive prototypes. After release, I check how people use what I designed.",
     channel: {
       eyebrow: "Telegram channel",
       title: "I write about UX and product logic",
@@ -89,7 +109,7 @@ const content = {
     footerName: "Vadim Rodberg, Senior Product Designer",
     footerMeta: "Russia, Saint Petersburg · Russian — native · English — A2",
     skills: [
-      { title: "Start with the task", text: "I review interviews and map the user’s workflow. With the team, I decide where an assistant would help, where a hint is enough and which step we can remove entirely." },
+      { title: "From hypothesis to interface", text: "At Bazis Telecom, AI helped me draft hypotheses from interviews. I built a design system of over 40 components for the marketplace’s three workspaces." },
       { title: "Set limits on automation", text: "I design for more than a good answer: what to ask when details are missing, when to involve a specialist and how an author can check a draft before publishing." },
       { title: "Measure what changed", text: "For a writing tool, I look at drafts people edit and publish, not clicks on Generate. For a store, I compare the steps leading to the cart in an A/B test." },
     ],
@@ -154,8 +174,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section>
-        <h2 className="mb-8 text-[clamp(1.6rem,2.45vw,2.35rem)] font-normal leading-none tracking-[-0.038em] lg:mb-12">{t.skillsTitle}</h2>
+      <section id="how-i-work" className="scroll-mt-24">
+        <h2 className="text-[clamp(1.6rem,2.45vw,2.35rem)] font-normal leading-none tracking-[-0.038em]">{t.skillsTitle}</h2>
+        <p className="mb-8 mt-5 max-w-[64ch] text-lg leading-relaxed text-white/75 lg:mb-12 lg:text-xl lg:leading-relaxed">{t.skillsIntro}</p>
         <div className="grid gap-8 md:grid-cols-3 lg:gap-12">
           {t.skills.map((skill) => (
             <div key={skill.title} className="border-t border-white/20 pt-6">
@@ -164,6 +185,17 @@ export default function Home() {
             </div>
           ))}
         </div>
+        <section id="design-tools" aria-labelledby="design-tools-heading" className="mt-12 scroll-mt-24 lg:mt-16">
+          <h3 id="design-tools-heading" className="text-2xl font-semibold tracking-tight">{t.toolsTitle}</h3>
+          <dl className="mt-6 grid gap-x-12 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+            {t.tools.map((tool) => (
+              <div key={tool.name} className="border-t border-white/15 pt-4">
+                <dt className="font-semibold">{tool.name}</dt>
+                <dd className="mt-2 max-w-[44ch] text-sm leading-relaxed text-white/70">{tool.use}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       </section>
 
       <section>
