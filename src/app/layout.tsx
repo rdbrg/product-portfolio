@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter" }
 const siteUrl = "https://rdbrg.github.io/product-portfolio";
 const title = "Вадим Родберг | Senior Product Designer";
 const description =
-  "Портфолио Вадима Родберга, Senior Product Designer. AI-помощник в 1С, генерация объявлений, автоматизация расшифровки интервью и A/B-тест в e-commerce.";
+  "Senior Product Designer с 7-летним опытом в B2B, enterprise и e-commerce: продуктовая стратегия, системный UX, исследования, запуск и развитие по метрикам.";
 const previewImage = `${siteUrl}/foto.png`;
 
 export const metadata: Metadata = {

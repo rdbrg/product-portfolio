@@ -2,7 +2,6 @@ export type Project = {
   slug: string;
   title: string;
   shortTitle: string;
-  caseSummary: Record<"ru" | "en", string>;
   category: "product" | "other";
   industry: string;
   company: string;
@@ -53,82 +52,112 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "rossko-enterprise-services",
-    title: "AI-помощник для сотрудников ROSSKO",
+    title: "Экосистема внутренних сервисов ROSSKO",
     shortTitle: "ROSSKO",
-    caseSummary: {
-      ru: "Когда возврат в 1С отклонён, помощник уточняет причину и подсказывает проверку по регламенту. Решение об отправке остаётся за сотрудником.",
-      en: "When a return is rejected in 1C, the assistant asks for the reason and suggests a check from the procedure. The employee decides whether to resubmit.",
-    },
     category: "product",
     industry: "Enterprise / e-commerce / automotive",
     company: "ROSSKO",
-    categoryTag: { ru: "AI-помощник", en: "AI assistant" },
+    categoryTag: { ru: "Энтерпрайз", en: "Enterprise" },
     year: "2024-2026",
     website: "https://rossko.ru/",
     accent: "#d65cff",
     problem:
-      "Когда возврат поставщику отклоняли, в 1С оставался короткий статус. Я спроектировал AI-помощника, которому сотрудник мог задать вопрос своими словами и разобраться, что проверить перед повторной отправкой.",
-    role: "Senior Product Designer. Отвечал за сценарии диалога, работу с неопределённостью и передачу решения в разработку.",
+      "Внутренним командам требовались интерфейсы для сложных операционных, логистических и регламентированных процессов с большим количеством состояний системы.",
+    role: "Senior Product Designer: системная UX-архитектура, фасилитация решений и спецификации для разработки.",
     process:
-      "Вместе с аналитиками разбирал возврат маркированного товара: кто видит отказ, где узнаёт причину и у кого есть право исправить документ.",
+      "Переводил требования к «Честному Знаку», ГИС ЭПД, ЭТрН, ЭЗЗ и документам экспедитора в согласованные сценарии, состояния и ограничения.",
     cornerCases:
-      "Если в инструкции нет подходящего случая, помощник не предлагает исправление наугад. Он помогает сформулировать вопрос специалисту, сохранив статус и текст отказа.",
+      "Ошибки интеграций, регламентированные статусы документов, мобильные сценарии, ограничения ролей, невалидные данные и восстановление после системных ошибок.",
     result:
-      "Команде передал прототип диалога и таблицу решений: какие данные нужны для ответа, на какой пункт регламента сослаться и когда передать вопрос специалисту.",
-    tags: ["Conversational UX", "AI Product Design", "Enterprise UX"],
+      "Сформирована UX-логика внутренних сервисов, унифицированы паттерны и описаны сценарии, которые помогают командам внедрять сложные процессы предсказуемо.",
+    tags: ["System Design", "Enterprise UX", "UX Architecture"],
     i18n: {
       en: {
-        title: "An AI assistant for ROSSKO employees",
+        title: "ROSSKO Internal Services Ecosystem",
         shortTitle: "ROSSKO",
         industry: "Enterprise / e-commerce / automotive",
         company: "ROSSKO",
 
         problem:
-          "When a supplier return was rejected, the employee saw a short status in 1C. I designed an AI assistant they could ask, in their own words, what to check before submitting the document again.",
-        role: "Senior Product Designer. I designed the conversations, defined how to handle uncertainty and prepared the engineering handoff.",
+          "Internal teams needed interfaces for complex operational, logistics, and regulated workflows with many system states.",
+        role: "Senior Product Designer: systems UX architecture, decision facilitation, and engineering-ready specifications.",
         process:
-          "With the analysts, I mapped how a marked item was returned: who saw the rejection, where they found the reason and who could correct the document.",
+          "I translated requirements for Chestny ZNAK, GIS EPD, ETN, EZZ, and freight-forwarder documents into aligned flows, states, and constraints.",
         cornerCases:
-          "If the procedure does not cover a case, the assistant does not guess at a fix. It helps the employee write a question for a specialist, including the status and rejection message.",
+          "Integration failures, regulated document statuses, mobile scenarios, role restrictions, invalid data, and recovery after system errors.",
         result:
-          "I handed over a conversation prototype and a decision table covering the details needed for each answer, the procedure to cite and when to involve a specialist.",
-        tags: ["Conversational UX", "AI Product Design", "Enterprise UX"],
+          "Defined UX logic for internal services, unified patterns, and documented scenarios that help teams implement complex workflows predictably.",
+        tags: ["System Design", "Enterprise UX", "UX Architecture"],
         screensIntro:
-          "These working maps document the underlying operations, not the chat interface. I used them to identify which steps an employee could take and which depended on another team or system.",
+          "Most day-to-day work happened in 1C, so this is not a classic UI case with visual mockups. Below are real work screenshots: process artifacts used to design service logic, roles, statuses, and exceptions.",
         caseStudy: {
           context: [
-            "ROSSKO distributes automotive parts. Its operations and logistics teams use 1C to manage goods and documents, including returns of marked items to suppliers.",
+            "The product was an ecosystem of internal services for a federal e-commerce company in the automotive industry.",
+            "Users were employees of operational, logistics, and adjacent departments working with regulated processes and documents.",
+            "The services had to support integrations with government systems, internal accounting systems, and employee mobile scenarios.",
+            "Most day-to-day interfaces were in 1C: the value of my work was in system logic, UX specifications, and process frameworks rather than visual UI.",
           ],
           role: [
-            "I chose the return workflow for the prototype and wrote conversations for a known rejection, an ambiguous status and a case outside the procedure.",
+            "designed UX architecture and end-to-end user scenarios",
+            "decomposed business processes into user flows, system states, and errors",
+            "designed interfaces for internal web services and adaptive mobile scenarios",
+            "prepared UX specifications and project documentation",
+            "facilitated decisions with analysts, developers, and product teams",
+            "aligned UX patterns and architectural decisions across services",
           ],
           problemUser: [
-            "“Rejected” told the employee what had happened, but not whether to check the marking code, wait for a response or ask a colleague to amend the return.",
+            "users needed to perform regulated actions without room for error",
+            "some scenarios depended on document statuses, external systems, and role restrictions",
+            "integration errors and invalid data had to be clear to users, not only to developers",
+            "mobile scenarios required a short path to action and understandable states",
           ],
           problemBusiness: [
-            "A wrong suggestion could send the same invalid document back for processing. The assistant had to explain a rule without bypassing the checks in 1C.",
+            "the task was to turn regulated operational workflows into predictable internal services without losing control or compliance",
+            "different internal services had to use unified UX patterns, state logic, and error handling",
+            "the development team needed specifications that reduced ambiguity before implementation",
           ],
           research: [
-            "The process map showed why a single answer for each status would not work: two returns could look identical in the list and have different reasons in the rejection report.",
+            "the process started with analysis of business requirements and technical constraints together with analysts",
+            "we mapped current user flows and points where the regulated process breaks",
+            "identified roles, statuses, errors, exceptions, and dependencies on external systems before designing screens",
+            "comparison of web and mobile usage scenarios",
+            "use of a process experience map (XPM) and event storming to describe domain logic before designing the interface layer",
+          ],
+          cjm: [
+            "1. Start a regulated task: an employee receives an operational task, but the next step depends on their role, document type, and the current system status.",
+            "2. Prepare data and documents: information is collected across 1C, internal services, and external systems; the main UX risk is missing or invalid data.",
+            "3. Submit and validate: the action is sent to Chestny ZNAK, GIS EPD, or another integration; the interface must clearly separate processing, success, and rejection states.",
+            "4. Resolve exceptions: instead of a dead end, the employee sees the cause, available correction, and a safe way to repeat the action.",
+            "5. Complete and track: the final document status, responsible role, and next operational step remain visible in one process model.",
+            "UX improvement: the XPM connected employee actions, emotions, system events, and failure points, while unified state and error patterns reduced ambiguity. The effect is described qualitatively because numerical before/after data is not disclosed.",
           ],
           hypothesis: [
-            "A conversation made sense where people described the same issue in different words. It did not make sense for sending the return: 1C already checked permissions and recorded who submitted it.",
+            "If a complex regulated process is decomposed into clear steps, states, and errors, employees will complete tasks faster and ask fewer clarification questions.",
+            "If UX patterns are unified across internal systems, new services will be designed, developed, and maintained faster.",
           ],
           solution: [
-            "When the cause is unclear, ask for the exact rejection message rather than listing every possible fix.",
-            "When a rule applies, suggest one check and name the section of the procedure that supports it. The employee can verify the advice before touching the return.",
+            "designed user scenarios for product marking and system interaction with GIS MT (Chestny ZNAK) and GIS EPD (transport logistics and electronic document workflow)",
+            "documented document states, errors, restrictions, and alternative branches as part of the UX specification",
+            "prepared interfaces for internal web services and adaptive scenarios for mobile devices",
+            "formed UX specifications that connected business rules, user actions, system states, and implementation logic",
           ],
           validation: [
-            "I walked through the same return with the analysts twice: once as an employee with edit rights and once with read-only access. In the second version we replaced “correct the code” with a handoff to the document owner.",
+            "scenario validation with analysts and product teams",
+            "UX logic reviews with developers before implementation",
+            "clarification of edge-case scenarios after discussing technical constraints",
           ],
           results: [
-            "The acceptance criteria included a stop condition: without a matching rule or sufficient context, the assistant must not recommend resubmission.",
+            "complex business processes were translated into clear user scenarios, state models, and specifications",
+            "teams received a shared source of truth for roles, document statuses, errors, and edge cases",
+            "a unified logic of states, errors, and patterns was established across internal services, reducing ambiguity between business requirements, UX, and implementation",
           ],
           insights: [
-            "A useful pilot measure would be whether the employee picks the correct next step, not how many questions the assistant answers.",
+            "in enterprise products, the key value of design is often not in screens but in system logic",
+            "edge cases and errors must be designed alongside the happy path",
+            "a strong UX specification helps align business, analytics, and development",
           ],
           conclusion: [
-            "My most important design decision was where to end the conversation. The assistant explains what to check; the person responsible for the document decides whether to send it.",
+             "The case demonstrates a senior systems role: aligning stakeholders and turning regulated processes into product logic, interface states, edge cases, and development-ready documentation.",
           ],
         },
       },
@@ -136,7 +165,7 @@ export const projects: Project[] = [
     screens: 1,
     previewImage: "/screens/превью росско.png",
     screensIntro:
-      "Это рабочие карты операций, а не экраны чата. По ним я определял, что сотрудник может сделать сам, а где следующий шаг зависит от другой команды или внешней системы.",
+      "Основные рабочие интерфейсы были в 1C, поэтому классического UI-кейса с визуальными макетами здесь нет. Ниже — реальные скрины из работы: процессные артефакты, через которые проектировалась логика сервисов, роли, статусы и исключения.",
     artifacts: [
       {
         title: "Карта процесс-опыта",
@@ -169,49 +198,79 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       context: [
-        "ROSSKO поставляет автозапчасти. Сотрудники операционных и логистических подразделений ведут в 1С учёт товаров и документов. Здесь же оформляют возврат маркированной детали поставщику.",
+        "Продукт — экосистема внутренних сервисов федеральной e-commerce компании в автомобильной отрасли.",
+        "Пользователи — сотрудники операционных, логистических и смежных подразделений, работающие с регламентированными процессами и документами.",
+        "Сервисы должны поддерживать интеграции с государственными системами, внутренними учетными системами и мобильными сценариями сотрудников.",
+        "Большая часть рабочих интерфейсов находилась в 1C: ценность моей работы была в системной логике, UX-спецификациях и процессных фреймворках, а не в визуальном UI.",
       ],
       role: [
-        "Для прототипа я выбрал возврат поставщику и написал диалоги для трёх ситуаций: причина отказа известна, статус неоднозначен, в регламенте нет такого случая.",
+        "проектировал UX-архитектуру и end-to-end пользовательские сценарии",
+        "декомпозировал бизнес-процессы в user flow, состояния системы и ошибки",
+        "проектировал интерфейсы внутренних веб-сервисов и адаптивные мобильные сценарии",
+        "готовил UX-спецификации и проектную документацию",
+        "фасилитировал решения с аналитиками, разработчиками и продуктовыми командами",
+        "согласовывал UX-паттерны и архитектурные решения между сервисами",
       ],
       problemUser: [
-        "Статус «Отклонён» сообщал о результате, но не помогал выбрать действие: проверить код маркировки, дождаться ответа или попросить коллегу исправить документ.",
+        "пользователям нужно выполнять регламентированные действия без права на ошибку",
+        "часть сценариев зависит от статусов документов, внешних систем и ограничений ролей",
+        "ошибки интеграций и невалидные данные должны быть понятны пользователю, а не только разработчикам",
+        "мобильные сценарии требуют короткого пути к действию и понятных состояний",
       ],
       problemBusiness: [
-        "Неверный совет мог привести к повторной отправке той же ошибки. Помощнику следовало объяснять правило, не обходя проверки в 1С.",
+        "задача состояла в том, чтобы перевести регламентированные операционные процессы во внутренние сервисы без потери контроля и соответствия требованиям",
+        "разные внутренние сервисы должны использовать единые UX-паттерны, логику состояний и обработку ошибок",
+        "команде разработки нужны спецификации, которые снимают неоднозначность до реализации",
       ],
       research: [
-        "На карте процесса стало видно, почему нельзя написать одну подсказку на статус: два возврата выглядят в списке одинаково, а причины в протоколах отказа разные.",
+        "процесс начинался с разбора бизнес-требований и технических ограничений совместно с аналитиками",
+        "мы картировали текущие пользовательские потоки и точки, где регламентированный процесс ломается",
+        "до проектирования экранов выявлялись роли, статусы, ошибки, исключения и зависимости от внешних систем",
+        "сравнение сценариев веб- и мобильного использования",
+        "использование карты процесс-опыта (XPM) и event storming для описания доменной логики до проектирования интерфейсного слоя",
+      ],
+      cjm: [
+        "1. Старт регламентированной задачи: сотрудник получает операционную задачу, но следующий шаг зависит от роли, типа документа и текущего статуса системы.",
+        "2. Подготовка данных и документов: информация собирается в 1C, внутренних сервисах и внешних системах; основной UX-риск — неполные или невалидные данные.",
+        "3. Отправка и проверка: действие уходит в «Честный Знак», ГИС ЭПД или другую интеграцию; интерфейс должен явно разделять обработку, успех и отклонение.",
+        "4. Исправление исключений: вместо тупика сотрудник видит причину, доступное исправление и безопасный способ повторить действие.",
+        "5. Завершение и контроль: итоговый статус документа, ответственная роль и следующий операционный шаг остаются видимыми в единой модели процесса.",
+        "Улучшение UX: XPM связала действия сотрудника, его опыт, системные события и точки отказа, а единые паттерны статусов и ошибок снизили неоднозначность. Эффект описан качественно, поскольку числовые данные до/после не раскрываются.",
       ],
       hypothesis: [
-        "Диалог уместен там, где люди описывают одну проблему разными словами. Для отправки документа он не нужен: 1С уже проверяет права и фиксирует, кто выполнил операцию.",
+        "Если сложный регламентированный процесс разложить на понятные шаги, состояния и ошибки, сотрудники смогут быстрее выполнять задачи и реже обращаться за уточнениями.",
+        "Если унифицировать UX-паттерны внутренних систем, новые сервисы будут быстрее проектироваться, разрабатываться и поддерживаться.",
       ],
       solution: [
-        "Если причина неясна, запросить точный текст отказа. Один вопрос полезнее списка всех возможных исправлений.",
-        "Если причина известна, предложить одну проверку и назвать раздел инструкции. Так сотрудник может сверить совет с правилом, прежде чем менять возврат.",
+        "спроектированы пользовательские сценарии для маркировки товаров и системного взаимодействия с ГИС МТ («Честный Знак») и ГИС ЭПД (транспортная логистика и электронный документооборот)",
+        "состояния документов, ошибки, ограничения и альтернативные ветки описаны как часть UX-спецификации",
+        "подготовлены интерфейсы внутренних веб-сервисов и адаптивные сценарии для мобильных устройств",
+        "сформированы UX-спецификации, которые связали бизнес-правила, действия пользователя, состояния системы и логику реализации",
       ],
       validation: [
-        "С аналитиками прошли один возврат дважды: от лица сотрудника с правом редактирования и от лица коллеги с доступом только на чтение. Во втором сценарии заменили совет «исправьте код» на передачу вопроса владельцу документа.",
+        "проверка сценариев вместе с аналитиками и продуктовыми командами",
+        "ревью UX-логики с разработчиками перед реализацией",
+        "уточнение edge-case сценариев после обсуждения технических ограничений",
       ],
       results: [
-        "В критериях приёмки отдельно зафиксировал, когда остановиться: без подходящего правила или достаточного контекста помощник не советует повторную отправку.",
+        "сложные бизнес-процессы переведены в понятные пользовательские сценарии, модели состояний и спецификации",
+        "команды получили единый источник правды по ролям, статусам документов, ошибкам и edge-cases",
+        "заложена единая логика состояний, ошибок и паттернов во внутренних сервисах, что снизило неоднозначность между бизнес-требованиями, UX и реализацией",
       ],
       insights: [
-        "В пилоте я бы проверял не количество ответов, а то, смог ли сотрудник после подсказки выбрать верный следующий шаг.",
+        "в enterprise-продуктах ключевая ценность дизайна часто не в экранах, а в системной логике",
+        "edge-cases и ошибки нужно проектировать наравне с happy path",
+        "хорошая UX-спецификация помогает синхронизировать бизнес, аналитику и разработку",
       ],
       conclusion: [
-        "Самым важным решением для меня стала точка, где диалог заканчивается. Помощник объясняет, что проверить. Отправлять ли документ, решает человек, который за него отвечает.",
+        "Кейс показывает senior-роль в системном UX: синхронизацию участников и перевод регламентированных процессов в продуктовую логику, состояния, исключения и документацию для разработки.",
       ],
     },
   },
   {
     slug: "basis-telecom-marketplace",
-    title: "Как я использовал ИИ в исследованиях B2B-маркетплейса",
+    title: "B2B-маркетплейс телекоммуникационного оборудования",
     shortTitle: "Базис Телеком",
-    caseSummary: {
-      ru: "Автоматизировал расшифровку интервью и использовал ИИ для черновиков гипотез. Какие наблюдения проверять и что менять в маркетплейсе, решал сам.",
-      en: "I automated interview transcription and used AI to draft hypotheses. I decided which observations to test and what to change in the marketplace.",
-    },
     category: "product",
     industry: "B2B / telecom marketplace",
     company: "Базис Телеком",
@@ -220,32 +279,32 @@ export const projects: Project[] = [
     website: "https://bazistelecom.ru/",
     accent: "#5f7cff",
     problem:
-      "В начале 2024 года я подключил ИИ к работе с интервью о закупках телеком-оборудования: расшифровывал записи, быстрее разбирал обратную связь и готовил черновики гипотез и пользовательских историй.",
-    role: "Senior Product Designer. Проводил интервью, решал, какие наблюдения стоит проверять, и проектировал три части платформы: маркетплейс покупателя, кабинет продавца и бэкофис.",
+      "Корпоративным клиентам требовалась B2B-платформа для подбора телеком-оборудования, покупки и управления заказами с понятной логикой MVP.",
+    role: "Senior Product Designer: discovery, продуктовая архитектура, приоритизация MVP и передача решений в разработку.",
     process:
       "Связывал исследования и бизнес-требования с архитектурой трех продуктовых пространств, разделял MVP и post-MVP и сопровождал решения в Scrum-команде.",
     cornerCases:
       "Корпоративные роли, разные типы заказов, недоступные позиции, изменение условий поставки, статусы заказа и технические ограничения каталога.",
     result:
       "Продукт был спроектирован и развит от MVP до рабочей B2B-платформы с пользовательскими потоками, метриками и поддержкой Scrum-команды.",
-    tags: ["ИИ в исследованиях", "CustDev", "B2B-маркетплейс"],
+    tags: ["B2B", "Marketplace", "CustDev"],
     i18n: {
       en: {
-        title: "How I used AI in research for a B2B marketplace",
+        title: "B2B Marketplace for Telecom Equipment",
         shortTitle: "Bazis Telecom",
         industry: "B2B / telecom marketplace",
         company: "Bazis Telecom",
 
         problem:
-          "In early 2024 I started using AI to transcribe interviews about buying telecom equipment. That made feedback quicker to review and helped me draft hypotheses and user stories.",
-        role: "Senior Product Designer. I ran the interviews, decided which observations to test and designed three parts of the platform: the buyer marketplace, the seller workspace and the back office.",
+          "Corporate clients needed a B2B platform for finding telecom equipment, purchasing it, and managing orders with a clear MVP logic.",
+        role: "Senior Product Designer: discovery, product architecture, MVP prioritization, and engineering handoff.",
         process:
           "I connected research and business requirements to the architecture of three product spaces, separated MVP from post-MVP scope, and supported delivery in a Scrum team.",
         cornerCases:
           "Corporate roles, different order types, unavailable items, delivery-condition changes, order statuses, and technical catalogue constraints.",
         result:
           "The product was designed and developed from MVP into a working B2B platform with user flows, metrics, and Scrum-team support.",
-        tags: ["AI-assisted research", "Customer discovery", "B2B marketplace"],
+        tags: ["B2B", "Marketplace", "CustDev"],
       },
     },
     screens: 2,
@@ -314,12 +373,8 @@ export const projects: Project[] = [
   },
   {
     slug: "aromatny-mir-ecommerce",
-    title: "От каталога до корзины в «Ароматном мире»",
+    title: "Интернет-магазин «Ароматный мир»",
     shortTitle: "Ароматный мир",
-    caseSummary: {
-      ru: "Перенёс цену и наличие ближе к кнопке покупки. В A/B-тесте доля добавлений в корзину из карточки выросла на 12,4 процентного пункта.",
-      en: "I brought price and availability closer to the purchase button. In an A/B test, the product-page add-to-cart rate rose by 12.4 percentage points.",
-    },
     category: "product",
     industry: "E-commerce / retail",
     company: "Ароматный мир",
@@ -328,32 +383,32 @@ export const projects: Project[] = [
     website: "https://amwine.ru/",
     accent: "#ff6a3d",
     problem:
-      "Чтобы выбрать бутылку, покупателю мало знать цену. Нужно понять, есть ли она в магазине рядом. Я переработал каталог и карточку товара, чтобы оба вопроса решались до добавления в корзину.",
-    role: "Продуктовый дизайнер. Разобрал путь от каталога до корзины, спроектировал изменения и вместе с аналитиками проверил их в A/B-тесте.",
+      "В пользовательских сценариях поиска, каталога, карточки товара и оформления заказа требовалось находить проблемные зоны и улучшать конверсию.",
+    role: "Product Designer: анализ воронки, UX-гипотезы, A/B-тесты и сопровождение релизов.",
     process:
       "Анализировал пользовательское поведение и продуктовые метрики, проектировал сценарии e-commerce-воронки и проверял решения через эксперименты.",
     cornerCases:
       "Нет товара в наличии, сложные фильтры, ошибки поиска, разные способы доставки, прерывание checkout и возврат пользователя к покупке.",
     result: "Процессы улучшения интерфейса были связаны с метриками, A/B-тестами и регулярным внедрением изменений в продукт.",
-    tags: ["Каталог", "Карточка товара", "A/B-тест"],
+    tags: ["E-commerce", "A/B Testing", "Funnels"],
     i18n: {
       en: {
-        title: "From catalogue to cart at Aromatny Mir",
+        title: "Aromatny Mir Online Store",
         shortTitle: "Aromatny Mir",
         industry: "E-commerce / retail",
         company: "Aromatny Mir",
 
         year: "2019-2020",
         problem:
-          "Choosing a bottle takes more than knowing the price. Is it in stock at a store nearby? I redesigned the catalogue and product page so shoppers could answer both questions before adding it to their cart.",
-        role: "Product designer. I traced the path from catalogue to cart, designed the changes and worked with analysts to evaluate them in an A/B test.",
+          "A mobile-first e-commerce flow needed clearer product discovery and product-page decisions to improve conversion without redesigning the whole store.",
+        role: "Product Designer: funnel analysis, UX hypotheses, A/B tests, and release support.",
         process:
           "I analyzed user behavior and product metrics, designed e-commerce funnel scenarios, and validated solutions through experiments.",
         cornerCases:
           "Out-of-stock items, complex filters, search errors, different delivery methods, interrupted checkout, and returning users to purchase.",
         result:
           "A focused redesign of catalogue and product-page decisions improved add-to-cart conversion and reduced product-selection friction.",
-        tags: ["Catalogue", "Product page", "A/B testing"],
+        tags: ["E-commerce", "A/B Testing", "Funnels"],
         caseStudy: {
           context: [
             "Aromatny Mir is a retail e-commerce store where users often choose products under constraints: availability in a specific store, delivery options, promotions, and product characteristics.",
@@ -380,8 +435,10 @@ export const projects: Project[] = [
             "the team needed a repeatable process for turning funnel problems into UX hypotheses and release-ready improvements",
           ],
           research: [
-            "The drop-off came early: people browsed the catalogue but did not always open a product. Clicks and scrolling showed shoppers going back to the filters. Those who opened a product checked its price, availability and pickup options before adding it to their cart.",
-            "That narrowed the brief. Rather than redesign checkout, I focused on two decisions: which product is worth opening, and whether it is available where the shopper wants to collect it.",
+            "funnel analysis showed the largest loss between catalogue browsing and opening product pages",
+            "click and scroll behavior suggested that users returned to filters repeatedly instead of confidently choosing products",
+            "product-page analysis showed that price, availability, and delivery information were checked before users moved to add-to-cart",
+            "we mapped the journey from entry to product decision and separated navigation problems from product-card clarity problems",
           ],
           cjm: [
             "1. Entry and location: the user opens the store and needs to understand which assortment is available in their city or pickup point.",
@@ -396,16 +453,23 @@ export const projects: Project[] = [
             "If changes are released as an A/B test, the team can validate impact without risking the full audience.",
           ],
           solution: [
-            "In the catalogue, I made the filters easier to find and gave each tile a consistent reading order: product name, price, then offer. Shoppers could compare bottles without opening a separate page for each one.",
-            "On the product page, I placed the price and store availability next to “Add to cart”. Availability across the chain is not a promise about a particular shop. For someone who had not picked a store, the copy explained how to see the quantity at that location.",
+            "restructured the catalogue card hierarchy: product name, price, discount, availability, and action became easier to scan",
+            "made filter entry points more explicit and reduced visual competition between secondary catalogue elements",
+            "moved key purchase decision data on the product page closer to the CTA: price, availability, delivery/pickup, and product characteristics",
+            "prepared UI states for unavailable products and alternative next steps instead of leaving the user at a dead end",
           ],
           validation: [
-            "For 14 days, half the catalogue and product-page traffic saw the existing interface and half saw the new version. Checkout stayed the same for both groups.",
-            "We compared three steps: opening a product, adding it to the cart and starting checkout. We also monitored repeated filter changes, bounce rate and page load speed.",
+            "A/B test on catalogue and product-page traffic, 50/50 split, 14 days",
+            "primary metrics: product-page open rate from catalogue, add-to-cart rate, checkout-start rate",
+            "guardrail metrics: bounce rate, filter usage, page load impact, and support complaints about availability",
+            "post-release review with analytics and development to separate UX effect from promotion and seasonality noise",
           ],
           results: [
-            "The product-page open rate rose by 9.6 percentage points. The biggest change was on the product page itself: the add-to-cart rate increased by 12.4 percentage points.",
-            "The checkout-start rate rose by 6.8 percentage points, even though checkout itself was unchanged. The share of sessions with repeated filter changes fell by 11 percentage points. We saw no deterioration in bounce rate or page load speed.",
+            "product-page open rate from catalogue increased by 9.6 percentage points",
+            "add-to-cart conversion from product pages increased by 12.4 percentage points",
+            "checkout-start rate increased by 6.8 percentage points",
+            "repeated filter changes per session decreased by 11 percentage points, which indicated a more confident product-selection path",
+            "no negative impact was detected on bounce rate or page performance guardrails",
           ],
           insights: [
             "in e-commerce, the product page starts before the product page: catalogue-card clarity strongly affects product-page quality",
@@ -418,7 +482,7 @@ export const projects: Project[] = [
         },
       },
     },
-    screens: 3,
+    screens: 2,
     previewImage: "/screens/aromatnymir/Главная страница.png",
     caseStudy: {
       context: [
@@ -446,8 +510,10 @@ export const projects: Project[] = [
         "команде нужен был повторяемый процесс: проблема воронки -> UX-гипотеза -> A/B-тест -> релиз",
       ],
       research: [
-        "Потери начинались ещё в каталоге: покупатели листали товары, но не всегда открывали карточку. По кликам и прокрутке было видно, как люди возвращаются к фильтрам. А те, кто открывал товар, перед добавлением в корзину проверяли цену, наличие и условия получения.",
-        "Поэтому я не стал менять оформление заказа. Сосредоточился на двух решениях, которые покупатель принимает раньше: какую карточку открыть и можно ли забрать этот товар там, где удобно.",
+        "анализ воронки показал заметную потерю между просмотром каталога и открытием карточки товара",
+        "по кликам и скроллу было видно, что пользователи часто возвращались к фильтрам вместо уверенного выбора товара",
+        "на карточке товара пользователи в первую очередь проверяли цену, наличие и условия получения до добавления в корзину",
+        "я разложил путь от входа до выбора товара и отделил проблемы навигации от проблем ясности карточки",
       ],
       cjm: [
         "1. Вход и геолокация: пользователь открывает магазин и должен понять, какой ассортимент доступен в его городе или точке самовывоза.",
@@ -462,16 +528,23 @@ export const projects: Project[] = [
         "Если выпускать изменения через A/B-тест, команда сможет проверить эффект без риска для всей аудитории.",
       ],
       solution: [
-        "В каталоге я сделал фильтры заметнее и задал плиткам один порядок чтения: название, цена, затем предложение по акции. Бутылки можно сравнить по списку, не открывая каждую в отдельной вкладке.",
-        "В карточке товара я собрал цену и сведения о наличии рядом с кнопкой «В корзину». Наличие в сети не означает, что бутылка есть в магазине у дома. Если магазин ещё не выбран, подсказка объясняет, как узнать остаток по нужному адресу.",
+        "перестроена иерархия карточки товара в каталоге: название, цена, скидка, наличие и действие стали считываться быстрее",
+        "точки входа в фильтры стали заметнее, а второстепенные элементы каталога перестали конкурировать с выбором товара",
+        "на карточке товара ключевые данные выбора были собраны ближе к CTA: цена, наличие, доставка/самовывоз и характеристики",
+        "подготовлены состояния для недоступных товаров и альтернативные действия, чтобы пользователь не попадал в тупик",
       ],
       validation: [
-        "Тест шёл 14 дней. Половина посетителей каталога и карточек видела прежний интерфейс, половина получала новый. Оформление заказа было одинаковым для обеих групп.",
-        "Сравнивали три шага: открытие карточки, добавление в корзину и начало оформления. Отдельно следили за повторной настройкой фильтров, долей отказов и скоростью загрузки страниц.",
+        "A/B-тест на трафике каталога и карточки товара: 50/50, 14 дней",
+        "основные метрики: open rate карточки из каталога, add-to-cart rate, checkout-start rate",
+        "guardrail-метрики: bounce rate, использование фильтров, влияние на скорость страницы и обращения по наличию",
+        "после теста результат сверялся с аналитиками и разработчиками, чтобы отделить эффект UX от промо и сезонности",
       ],
       results: [
-        "Доля переходов из каталога в карточку выросла на 9,6 процентного пункта. Самое заметное изменение произошло в самой карточке: доля добавлений в корзину выросла на 12,4 процентного пункта.",
-        "Доля переходов к оформлению выросла на 6,8 процентного пункта, хотя сам этот шаг не менялся. Доля сессий с повторной настройкой фильтров снизилась на 11 процентных пунктов. Ухудшения по отказам и скорости загрузки не заметили.",
+        "open rate карточки товара из каталога вырос на 9,6 процентного пункта",
+        "add-to-cart conversion с карточки товара вырос на 12,4 процентного пункта",
+        "checkout-start rate вырос на 6,8 процентного пункта",
+        "повторные изменения фильтров в рамках сессии снизились на 11 процентных пунктов, что показало более уверенный путь выбора",
+        "негативного влияния на bounce rate и скорость страниц по guardrail-метрикам не обнаружили",
       ],
       insights: [
         "в e-commerce карточка товара начинается еще в каталоге: ясность товарной плитки влияет на качество переходов",
@@ -485,47 +558,42 @@ export const projects: Project[] = [
   },
   {
     slug: "slabaem-musicians-platform",
-    title: "AI-черновик объявлений для музыкантов в «Слабаем!»",
+    title: "Сервис для поиска музыкантов «Слабаем!»",
     shortTitle: "Слабаем!",
-    caseSummary: {
-      ru: "Из заметки музыканта ИИ собирает объявление, которое можно отредактировать. За первые восемь недель 62% AI-черновиков дошли до публикации после правок.",
-      en: "AI turns a musician’s note into a listing they can edit. In the first eight weeks, 62% of AI drafts were edited and published.",
-    },
-    category: "product",
+    category: "other",
     industry: "Продукт / музыкальная платформа",
     company: "Собственный стартап",
-    categoryTag: { ru: "AI-черновик", en: "AI drafting" },
+    categoryTag: { ru: "Прочее", en: "Other" },
     year: "2023-настоящее время",
     website: "https://slabaem.space/",
     accent: "#18c37d",
     problem:
-      "Музыкант уже выбрал город и указал, кого ищет в группу. Но впереди ещё два пустых поля: заголовок и текст объявления. Я встроил в форму AI-черновик, чтобы автор мог начать с правки, а не с чистого листа.",
-    role: "Основатель, продуктовый дизайнер и full-stack разработчик. Спроектировал и реализовал генерацию в форме объявления, включил её в подписку Plus и следил за тем, доходят ли черновики до публикации.",
+      "Музыкантам и группам нужен был сервис для поиска друг друга, проверки гипотезы спроса и развития органического привлечения.",
+    role: "Основатель / Senior Product Designer / Full-stack developer: стратегия, UX, разработка, запуск и развитие продукта.",
     process:
       "Исследовал рынок, проверял продуктовую гипотезу, проектировал интерфейсы, развивал монетизацию, SEO, воронки и аналитику пользовательского поведения.",
     cornerCases: "Разные роли участников, пустые города, неактивные профили, монетизация, модерация, SEO-страницы и обратная связь пользователей.",
     result: "Продукт прошел путь от прототипа до запуска и продолжает развиваться на основе пользовательской обратной связи, метрик и данных.",
-    tags: ["Generative AI", "Продуктовый дизайн", "Подписка Plus"],
+    tags: ["Product", "Fullstack", "SEO"],
     i18n: {
       en: {
-        title: "AI-assisted listings for musicians on Slabaem!",
+        title: "Slabaem! Musician Discovery Platform",
         shortTitle: "Slabaem!",
         industry: "Product / music platform",
         company: "Own startup",
 
         year: "2023-present",
         problem:
-          "A musician has already picked a city and the roles they need for a band. Two empty fields remain: the title and the listing itself. I built AI drafting into the form so the author could start by editing rather than writing from scratch.",
-        role: "Founder, product designer and full-stack developer. I designed and built the drafting flow, included it in the Plus subscription and tracked whether drafts made it to publication.",
+          "Musicians and bands needed a service for finding each other, validating demand, and developing organic acquisition.",
+        role: "Founder / Senior Product Designer / Full-stack developer: strategy, UX, engineering, launch, and product growth.",
         process:
           "I researched the market, validated the product hypothesis, designed interfaces, and developed monetization, SEO, funnels, and behavioral analytics.",
         cornerCases: "Different participant roles, empty cities, inactive profiles, monetization, moderation, SEO pages, and user feedback.",
         result: "The product went from prototype to launch and continues to develop based on user feedback, metrics, and data.",
-        tags: ["Generative AI", "Product design", "Plus subscription"],
+        tags: ["Product", "Fullstack", "SEO"],
       },
     },
     screens: 3,
-    previewImage: "/screens/slabaem-public-home-wide.webp",
     caseStudy: {
       context: [
         "Продукт — сервис для поиска музыкантов и музыкальных групп.",
@@ -591,6 +659,8 @@ export const projects: Project[] = [
 export const productProjects = projects
   .filter((project) => project.category === "product")
   .sort((a, b) => {
-    const order = ["rossko-enterprise-services", "slabaem-musicians-platform", "basis-telecom-marketplace", "aromatny-mir-ecommerce"];
+    const order = ["rossko-enterprise-services", "basis-telecom-marketplace", "aromatny-mir-ecommerce"];
     return order.indexOf(a.slug) - order.indexOf(b.slug);
   });
+
+export const otherProjects = projects.filter((project) => project.category === "other");

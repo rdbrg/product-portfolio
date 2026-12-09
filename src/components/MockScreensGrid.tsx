@@ -125,8 +125,6 @@ export function MockScreensGrid({ project }: MockScreensGridProps) {
 }
 
 function ImagePreview({ preview, onClose }: { preview: { title: string; src: string } | null; onClose: () => void }) {
-  const { language } = useLanguage();
-
   if (!preview) {
     return null;
   }
@@ -145,9 +143,9 @@ function ImagePreview({ preview, onClose }: { preview: { title: string; src: str
             type="button"
             onClick={onClose}
             className="absolute right-3 top-3 z-10 rounded-full bg-black/70 px-4 py-2 text-sm font-semibold text-white/85 backdrop-blur transition hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple"
-            aria-label={language === "ru" ? "Закрыть превью" : "Close preview"}
+            aria-label="Закрыть превью"
           >
-            {language === "ru" ? "Закрыть" : "Close"}
+            Закрыть
           </button>
           <Image
             src={withBasePath(preview.src)}

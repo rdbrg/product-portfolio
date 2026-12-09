@@ -5,7 +5,6 @@ import { AromatnyMirCase } from "@/components/AromatnyMirCase";
 import { CaseSection } from "@/components/CaseSection";
 import { MockScreensGrid } from "@/components/MockScreensGrid";
 import { OtherProductCases } from "@/components/OtherProductCases";
-import { RosskoCase } from "@/components/RosskoCase";
 import { SlabaemPlusCase } from "@/components/SlabaemPlusCase";
 import type { Project } from "@/data/projects";
 import { useLanguage } from "@/lib/language";
@@ -18,22 +17,12 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
   const { language } = useLanguage();
   const localizedProject = { ...project, ...(project.i18n?.[language] ?? {}) };
 
-  if (project.slug === "rossko-enterprise-services") {
-    return (
-      <main className="relative z-10 min-h-screen text-[#f5f2ee]">
-        <ProjectHeader project={project} localizedProject={localizedProject} />
-        <RosskoCase project={localizedProject} />
-        <OtherProductCases currentSlug={project.slug} />
-      </main>
-    );
-  }
-
   if (project.slug === "slabaem-musicians-platform") {
     return (
       <main className="min-h-screen text-[#f5f2ee]">
         <div className="relative z-10">
         <ProjectHeader project={project} localizedProject={localizedProject} />
-        <SlabaemPlusCase project={localizedProject} />
+        <SlabaemPlusCase />
         <OtherProductCases currentSlug={project.slug} />
         </div>
       </main>
@@ -45,7 +34,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
       <main className="min-h-screen text-[#f5f2ee]">
         <div className="relative z-10">
         <ProjectHeader project={project} localizedProject={localizedProject} />
-        <BasisTelecomCase project={localizedProject} />
+        <BasisTelecomCase />
         <OtherProductCases currentSlug={project.slug} />
         </div>
       </main>
@@ -57,7 +46,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
       <main className="min-h-screen text-[#f5f2ee]">
         <div className="relative z-10">
         <ProjectHeader project={project} localizedProject={localizedProject} />
-        <AromatnyMirCase project={localizedProject} />
+        <AromatnyMirCase project={project} />
         <OtherProductCases currentSlug={project.slug} />
         </div>
       </main>
@@ -83,6 +72,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
           <CaseSection
             title={language === "ru" ? "CJM и улучшение UX" : "CJM and UX Improvement"}
             items={localizedProject.caseStudy.cjm}
+            image={project.slug === "rossko-enterprise-services" ? { src: "/screens/cjm-regulated-task-flow.png", alt: language === "ru" ? "CJM регламентированной операции" : "Regulated Task CJM" } : undefined}
           />
         ) : null}
         <CaseSection title={language === "ru" ? "Гипотеза" : "Hypothesis"} items={localizedProject.caseStudy.hypothesis} />
