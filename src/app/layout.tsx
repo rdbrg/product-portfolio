@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { CursorGlow } from "@/components/CursorGlow";
 import { Navbar } from "@/components/Navbar";
-import { ScrollToTopButton } from "@/components/ScrollToTopButton";
+import { BackToTopLink } from "@/components/BackToTopLink";
 import { LanguageProvider } from "@/lib/language";
 import { withBasePath } from "@/lib/paths";
 import "./globals.css";
@@ -49,13 +48,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru">
-      <body className={inter.className}>
+      <body id="top" className={inter.className}>
         <LanguageProvider>
           <div className="relative isolate min-h-screen bg-[#111111]">
-            <CursorGlow />
             <Navbar />
-            <ScrollToTopButton />
             <div className="relative z-10">{children}</div>
+            <BackToTopLink />
           </div>
         </LanguageProvider>
       </body>

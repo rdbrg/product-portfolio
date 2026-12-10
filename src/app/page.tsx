@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { MockProjectPreview } from "@/components/MockProjectPreview";
-import { ProjectCarousel } from "@/components/ProjectCarousel";
+import { ProjectCard } from "@/components/ProjectCard";
 import { RandomEmojiSet } from "@/components/RandomEmojiSet";
 import { personalProjects } from "@/data/personalProjects";
 import { otherProjects, productProjects } from "@/data/projects";
@@ -13,10 +12,13 @@ import { withBasePath } from "@/lib/paths";
 const content = {
   ru: {
     hero: {
-      before: "Я — Вадим Родберг, Senior Product Designer. 7 лет проектирую и развиваю",
-      accent: "B2B, enterprise- и e-commerce-продукты",
+      name: "Вадим Родберг",
+      summary: "7 лет проектирую B2B-сервисы и интернет-магазины. Помогаю людям закупать оборудование, работать с документами и выбирать товары.",
+      work: "Рабочие материалы / ROSSKO",
+      caption: "Как разобрали обработку документов на события, роли и исключения",
+      imageAlt: "Фрагмент схемы Event Storming: связанные события и альтернативные ветки процесса",
+      all: "Смотреть все кейсы",
     },
-    companies: ["ROSSKO", "Базис Телеком", "Ароматный мир"],
     statement: {
       line1Before: "Проектирую",
       line1Accent1: "сложные продукты",
@@ -83,10 +85,13 @@ const content = {
   },
   en: {
     hero: {
-      before: "I’m Vadim Rodberg, a Senior Product Designer. For 7 years, I have designed and developed",
-      accent: "B2B, enterprise, and e-commerce products",
+      name: "Vadim Rodberg",
+      summary: "For seven years I’ve designed B2B services and online stores that help people buy equipment, handle documents and choose products.",
+      work: "Working materials / ROSSKO",
+      caption: "Mapping document workflows: events, roles and exceptions",
+      imageAlt: "Detail from an event storming map showing connected events and alternative paths",
+      all: "Browse all cases",
     },
-    companies: ["ROSSKO", "Bazis Telecom", "Aromatny Mir"],
     statement: {
       line1Before: "I design",
       line1Accent1: "complex products",
@@ -171,24 +176,32 @@ export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden text-[#f5f2ee]">
       <div className="relative z-10">
-      <section className="relative min-h-screen px-5 pb-8 pt-28 sm:px-8 lg:px-12">
-        <div className="relative z-10 min-h-[calc(100vh-9rem)]">
-          <div className="max-w-[min(980px,70vw)] pt-12 sm:pt-16 lg:pt-20">
-            <h1 className="text-[clamp(1.75rem,3.25vw,3.15rem)] font-medium leading-[1.14] tracking-[-0.018em]">
-              {t.hero.before} <span className="inline align-baseline font-medium leading-[inherit] tracking-[inherit] text-[inherit] text-purple">{t.hero.accent}</span>
-            </h1>
-            <p className="mt-7 flex flex-wrap gap-x-4 gap-y-2 text-[clamp(1rem,1.2vw,1.25rem)] font-semibold text-white/35">
-              {t.companies.map((company, index) => (
-                <span key={company} className="opacity-60">
-                  {index > 0 ? "· " : ""}{company}
-                </span>
-              ))}
-            </p>
-          </div>
+      <section className="mx-auto grid max-w-[1800px] items-center gap-10 px-6 pb-12 pt-28 sm:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-14 lg:pb-20 lg:pt-36">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-white/70">Senior Product Designer</p>
+          <h1 className="mt-4 text-[clamp(2.5rem,5.5vw,6rem)] font-medium leading-[1.02] tracking-[-0.045em]">{t.hero.name}</h1>
+          <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-white/80 sm:text-xl">{t.hero.summary}</p>
+          <a href="#product-cases" className="mt-6 inline-flex items-center gap-2 rounded-sm py-2 font-semibold underline decoration-purple underline-offset-4 hover:decoration-current focus-visible:outline-purple">
+            {t.hero.all} <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <Link href="/projects/rossko-enterprise-services" aria-labelledby="featured-caption" className="group min-w-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple">
+          <figure>
+            <div className="relative aspect-[2/1] overflow-hidden rounded-lg bg-white">
+              <Image priority src={withBasePath("/screens/event storming.png")} alt={t.hero.imageAlt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="origin-[30%_45%] scale-[1.65] object-cover" />
+            </div>
+            <figcaption id="featured-caption" className="mt-4 border-l-2 border-purple pl-4">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-white/65">{t.hero.work}</span>
+              <span className="mt-1 flex items-baseline justify-between gap-3 font-medium group-hover:underline">{t.hero.caption}<span aria-hidden="true">→</span></span>
+            </figcaption>
+          </figure>
+        </Link>
+      </section>
 
-          <div className="mt-12 w-full lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:w-auto">
-            <ProjectCarousel projects={productProjects} />
-          </div>
+      <section id="product-cases" aria-labelledby="cases-title" className="mx-auto max-w-[1800px] scroll-mt-16 border-t border-white/15 px-6 py-12 sm:px-10 lg:px-14">
+        <h2 id="cases-title" className="mb-8 text-[clamp(1.6rem,2.45vw,2.4rem)] tracking-tight">{t.casesTitle}</h2>
+        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {productProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}
         </div>
       </section>
 
@@ -245,24 +258,13 @@ export default function Home() {
         </a>
       </section>
 
-      <section id="product-cases" className="mx-auto max-w-[1800px] px-6 py-20 sm:px-10 lg:px-14">
-        <div className="mb-12 flex items-end justify-between gap-6">
-          <h2 className="text-[clamp(1.6rem,2.45vw,2.4rem)] font-normal leading-none tracking-[-0.038em]">{t.casesTitle}</h2>
-        </div>
-        <div className="grid gap-7 lg:grid-cols-3">
-          {productProjects.map((project) => (
-            <MockProjectPreview key={project.slug} project={project} />
-          ))}
-        </div>
-      </section>
-
       <section className="mx-auto max-w-[1800px] px-6 py-20 sm:px-10 lg:px-14">
         <div className="mb-12 flex items-end justify-between gap-6">
           <h2 className="text-[clamp(1.6rem,2.45vw,2.4rem)] font-normal leading-none tracking-[-0.038em]">{t.otherTitle}</h2>
         </div>
-        <div className="grid gap-7 lg:grid-cols-3">
+        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {otherProjects.map((project) => (
-            <MockProjectPreview key={project.slug} project={project} />
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
       </section>

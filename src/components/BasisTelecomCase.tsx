@@ -196,7 +196,7 @@ export function BasisTelecomCase() {
 
   return (
     <>
-      <div className="mx-auto max-w-[1800px] px-6 pb-24 pt-40 text-[#f5f2ee] sm:px-10 lg:px-14">
+      <div className="mx-auto max-w-[1800px] px-6 pb-24 text-[#f5f2ee] sm:px-10 lg:px-14">
         {blocks.map((block, index) => {
           if (block.type === "intro") {
             return (

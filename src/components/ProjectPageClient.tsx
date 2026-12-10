@@ -3,7 +3,7 @@
 import { BasisTelecomCase } from "@/components/BasisTelecomCase";
 import { AromatnyMirCase } from "@/components/AromatnyMirCase";
 import { CaseSection } from "@/components/CaseSection";
-import { MockScreensGrid } from "@/components/MockScreensGrid";
+import { ProjectArtifacts } from "@/components/ProjectArtifacts";
 import { OtherProductCases } from "@/components/OtherProductCases";
 import { SlabaemPlusCase } from "@/components/SlabaemPlusCase";
 import type { Project } from "@/data/projects";
@@ -59,7 +59,7 @@ export function ProjectPageClient({ project }: ProjectPageClientProps) {
       <ProjectHeader project={project} localizedProject={localizedProject} />
 
       <section className="mx-auto max-w-[1800px] px-6 sm:px-10 lg:px-14">
-        <MockScreensGrid project={localizedProject} />
+        <ProjectArtifacts project={localizedProject} />
       </section>
 
       <section className="mx-auto max-w-[1800px] px-6 pb-24 sm:px-10 lg:px-14">

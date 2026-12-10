@@ -62,7 +62,10 @@ export function AromatnyMirCase({ project }: { project: Project }) {
         <TextBlock title={language === "ru" ? "Проверка" : "Validation"} items={localizedProject.caseStudy.validation} />
         <ScreensBlock items={[screens[2]]} language={language} onPreview={setPreviewScreen} />
 
-        <TextBlock title={language === "ru" ? "Результаты" : "Results"} items={localizedProject.caseStudy.results} />
+        <TextBlock title={language === "ru" ? "Что изменилось в A/B-тесте" : "What changed in the A/B test"} items={localizedProject.caseStudy.results}
+          note={language === "ru"
+            ? "За 14 дней трафик каталога и карточек товара разделили поровну между двумя вариантами. Ниже показана разница в процентных пунктах, а не относительный рост. Размер групп и исходные конверсии в этом кейсе не приведены."
+            : "Catalogue and product-page traffic was split evenly between two variants for 14 days. The figures below are percentage-point differences, not relative increases. Group sizes and baseline conversion rates are not reported here."} />
         <TextBlock title={language === "ru" ? "Дополнительные инсайты" : "Additional Insights"} items={localizedProject.caseStudy.insights} />
         <TextBlock title={language === "ru" ? "Вывод" : "Conclusion"} items={localizedProject.caseStudy.conclusion} />
       </div>
@@ -71,18 +74,21 @@ export function AromatnyMirCase({ project }: { project: Project }) {
   );
 }
 
-function TextBlock({ title, items, columns = false }: { title: string; items: string[]; columns?: boolean }) {
+function TextBlock({ title, items, columns = false, note }: { title: string; items: string[]; columns?: boolean; note?: string }) {
   return (
     <section className="border-t border-white/10 py-12">
       <div className="grid gap-8 lg:grid-cols-[0.34fr_0.66fr]">
         <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{title}</h2>
-        <ul className={`grid gap-3 text-xl leading-8 text-white/70 ${columns ? "md:grid-cols-2" : ""}`}>
-          {items.map((item) => (
-            <li key={item} className="relative pl-6 before:absolute before:left-0 before:top-3 before:h-2 before:w-2 before:rounded-full before:bg-[#ff6a3d]">
-              {item}
-            </li>
-          ))}
-        </ul>
+        <div>
+          {note && <p className="mb-6 max-w-[65ch] border-l-2 border-[#ff6a3d] pl-4 leading-relaxed text-white/80">{note}</p>}
+          <ul className={`grid gap-3 text-xl leading-8 text-white/70 ${columns ? "md:grid-cols-2" : ""}`}>
+            {items.map((item) => (
+              <li key={item} className="relative pl-6 before:absolute before:left-0 before:top-3 before:h-2 before:w-2 before:rounded-full before:bg-[#ff6a3d]">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

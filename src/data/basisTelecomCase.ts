@@ -45,6 +45,15 @@ export const basisTelecomCase: BasisTelecomBlock[] = [
   },
   {
     type: "section",
+    title: "Почему в MVP вошли заказы, а не реклама",
+    paragraphs: [
+      "На интервью выяснилось, что трудности не заканчивались выбором оборудования. После оформления покупатель уточнял условия поставки и статус заказа у менеджера. Сам по себе новый каталог эту переписку не заменял.",
+      "Я разделил работу над кабинетом поставщика на две части: ведение ассортимента и поставок для первого релиза, самостоятельное продвижение товаров для следующего этапа. Реклама давала продавцу способ привлечь покупателя, но не помогала ни одной из сторон исполнить уже принятый заказ.",
+      "В первом релизе покупатель видел состав и статус заказа, а менеджер работал с этим же заказом в бэкофисе. Для рекламного кабинета я подготовил макеты; в запущенный MVP он не вошёл.",
+    ],
+  },
+  {
+    type: "section",
     title: "Бизнес-задача",
     paragraphs: ["Создать B2B-платформу, которая переводит сложный процесс международной закупки телеком-оборудования в управляемый цифровой продукт."],
     items: [
@@ -281,14 +290,6 @@ export const basisTelecomCase: BasisTelecomBlock[] = [
   },
   {
     type: "section",
-    title: "Post-MVP: рекламный кабинет",
-    paragraphs: [
-      "В рамках пространства продавца я отдельно проработал визуальную часть рекламного кабинета. Это post-MVP модуль, в котором продавец может самостоятельно запускать продвижение товаров на маркетплейсе.",
-      "Рекламный кабинет расширял продуктовую модель: продавец получал не только операционный интерфейс, но и инструмент влияния на продажи внутри платформы.",
-    ],
-  },
-  {
-    type: "section",
     title: "Обучающий портал",
     paragraphs: [
       "Для продавцов был предусмотрен обучающий портал. Его задача — объяснить основные сценарии работы с маркетплейсом, ускорить онбординг и снизить нагрузку на поддержку.",
@@ -344,6 +345,15 @@ export const basisTelecomCaseEn: BasisTelecomBlock[] = [
       "employees lacked a single tool for orders, documents, companies, and content;",
       "sellers needed clear tools for assortment, finances, logistics, documents, and sales;",
       "the business needed a platform that connected all sides of the process into one system.",
+    ],
+  },
+  {
+    type: "section",
+    title: "Why orders came before advertising",
+    paragraphs: [
+      "Interviews showed that choosing equipment was only part of the problem. After placing an order, buyers still contacted their account manager about delivery terms and order status. A better catalogue alone would not replace that exchange.",
+      "I split the supplier workspace into two parts: managing products and deliveries for the first release, and self-service promotion for later. Advertising could help a seller attract a buyer, but it did not help either side fulfil an order they already had.",
+      "In the first release, buyers could see their order contents and status, and managers worked on the same orders in the back office. I designed the advertising screens, but they did not ship in the MVP.",
     ],
   },
   {
@@ -532,14 +542,6 @@ export const basisTelecomCaseEn: BasisTelecomBlock[] = [
   { type: "screens", items: getScreensBlock(4) },
   { type: "screens", items: getScreensBlock(5) },
   { type: "screens", items: getScreensBlock(6) },
-  {
-    type: "section",
-    title: "Post-MVP: Advertising Cabinet",
-    paragraphs: [
-      "Inside the seller space, I separately designed the visual part of the advertising cabinet. This post-MVP module lets sellers launch product promotion on the marketplace themselves.",
-      "The advertising cabinet expanded the product model: the seller received not only an operational interface, but also a tool for influencing sales inside the platform.",
-    ],
-  },
   {
     type: "section",
     title: "Knowledge Portal",

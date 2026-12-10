@@ -16,7 +16,8 @@ export type Project = {
   result: string;
   tags: string[];
   screens: number;
-  previewImage?: string;
+  previewImage: string;
+  cardSummary: Record<"ru" | "en", string>;
   i18n?: {
     ru?: Partial<Pick<Project, "title" | "shortTitle" | "industry" | "company" | "year" | "problem" | "role" | "process" | "cornerCases" | "result" | "tags">>;
     en?: Partial<Pick<Project, "title" | "shortTitle" | "industry" | "company" | "year" | "problem" | "role" | "process" | "cornerCases" | "result" | "tags" | "screensIntro" | "caseStudy">>;
@@ -26,7 +27,7 @@ export type Project = {
     title: string;
     subtitle: string;
     caption: string;
-    image?: string;
+    image: string;
     type: "process-map" | "event-storming" | "experience-map";
     i18n?: {
       ru?: Partial<Pick<NonNullable<Project["artifacts"]>[number], "title" | "subtitle" | "caption">>;
@@ -164,6 +165,10 @@ export const projects: Project[] = [
     },
     screens: 1,
     previewImage: "/screens/превью росско.png",
+    cardSummary: {
+      ru: "Как сотруднику исправить отклонённый документ и безопасно отправить его повторно.",
+      en: "How staff can correct a rejected document and safely resubmit it.",
+    },
     screensIntro:
       "Основные рабочие интерфейсы были в 1C, поэтому классического UI-кейса с визуальными макетами здесь нет. Ниже — реальные скрины из работы: процессные артефакты, через которые проектировалась логика сервисов, роли, статусы и исключения.",
     artifacts: [
@@ -309,6 +314,10 @@ export const projects: Project[] = [
     },
     screens: 2,
     previewImage: "/screens/bazis/Главная страница.png",
+    cardSummary: {
+      ru: "Первая версия B2B-маркетплейса: закупка оборудования, работа менеджера и кабинет поставщика.",
+      en: "The first release of a B2B marketplace: equipment purchasing, order operations and a supplier workspace.",
+    },
     caseStudy: {
       context: [
         "Продукт — B2B-маркетплейс телекоммуникационного оборудования.",
@@ -465,10 +474,10 @@ export const projects: Project[] = [
             "post-release review with analytics and development to separate UX effect from promotion and seasonality noise",
           ],
           results: [
-            "product-page open rate from catalogue increased by 9.6 percentage points",
-            "add-to-cart conversion from product pages increased by 12.4 percentage points",
-            "checkout-start rate increased by 6.8 percentage points",
-            "repeated filter changes per session decreased by 11 percentage points, which indicated a more confident product-selection path",
+            "product page → add to cart: +12.4 percentage points",
+            "catalogue → product page: +9.6 percentage points",
+            "checkout starts: +6.8 percentage points; this measures starts, not completed purchases",
+            "shoppers changed filters repeatedly less often within a session",
             "no negative impact was detected on bounce rate or page performance guardrails",
           ],
           insights: [
@@ -484,6 +493,10 @@ export const projects: Project[] = [
     },
     screens: 2,
     previewImage: "/screens/aromatnymir/Главная страница.png",
+    cardSummary: {
+      ru: "A/B-тест каталога и карточки товара: как цена, наличие и самовывоз влияют на добавление в корзину.",
+      en: "A catalogue and product-page A/B test: how price, availability and pickup information affect add-to-cart decisions.",
+    },
     caseStudy: {
       context: [
         "«Ароматный мир» — retail e-commerce, где пользователь выбирает товар с учетом наличия в конкретном городе или магазине, способов получения, промо и характеристик.",
@@ -540,11 +553,11 @@ export const projects: Project[] = [
         "после теста результат сверялся с аналитиками и разработчиками, чтобы отделить эффект UX от промо и сезонности",
       ],
       results: [
-        "open rate карточки товара из каталога вырос на 9,6 процентного пункта",
-        "add-to-cart conversion с карточки товара вырос на 12,4 процентного пункта",
-        "checkout-start rate вырос на 6,8 процентного пункта",
-        "повторные изменения фильтров в рамках сессии снизились на 11 процентных пунктов, что показало более уверенный путь выбора",
-        "негативного влияния на bounce rate и скорость страниц по guardrail-метрикам не обнаружили",
+        "Из карточки товара в корзину: +12,4 п. п.",
+        "Из каталога в карточку товара: +9,6 п. п.",
+        "Начало оформления заказа: +6,8 п. п. Это переход к оформлению, а не завершённая покупка.",
+        "Покупатели реже повторно меняли фильтры в рамках одного посещения.",
+        "Ухудшения скорости страниц и роста показателя отказов не обнаружили.",
       ],
       insights: [
         "в e-commerce карточка товара начинается еще в каталоге: ясность товарной плитки влияет на качество переходов",
@@ -558,6 +571,11 @@ export const projects: Project[] = [
   },
   {
     slug: "slabaem-musicians-platform",
+    previewImage: "/screens/превью_слабаем.png",
+    cardSummary: {
+      ru: "Платная подписка в сервисе поиска музыкантов: что оставить бесплатным и за что предложить платить.",
+      en: "A subscription for a musician discovery service: what stays free and what is worth paying for.",
+    },
     title: "Сервис для поиска музыкантов «Слабаем!»",
     shortTitle: "Слабаем!",
     category: "other",

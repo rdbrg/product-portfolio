@@ -7,7 +7,7 @@ import { withBasePath } from "@/lib/paths";
 
 export function Navbar() {
   const [isCasesActive, setIsCasesActive] = useState(false);
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage, toggleLanguage } = useLanguage();
   const pathname = usePathname();
   const isHomePage = pathname === "/";
 
@@ -51,7 +51,7 @@ export function Navbar() {
     language === "ru" ? "/%D0%92%D0%B0%D0%B4%D0%B8%D0%BC_%D0%A0%D0%BE%D0%B4%D0%B1%D0%B5%D1%80%D0%B3_CV_RU.pdf" : "/%D0%92%D0%B0%D0%B4%D0%B8%D0%BC_%D0%A0%D0%BE%D0%B4%D0%B1%D0%B5%D1%80%D0%B3_CV_EN.pdf",
   );
   const navButtonClassName =
-    "inline-flex items-center rounded-lg px-4 py-2 text-base font-semibold text-white/80 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple active:bg-white/15";
+    "inline-flex items-center rounded-lg px-2 py-2 text-sm font-semibold text-white/80 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple active:bg-white/15 sm:px-4 sm:text-base";
 
   return (
     <header className="fixed top-0 z-50 overflow-hidden bg-[#161116]/80 shadow-[0_18px_60px_rgba(0,0,0,0.28)] backdrop-blur-md w-full justify-between">
@@ -84,6 +84,9 @@ export function Navbar() {
         </nav>
 
         <div className="relative flex items-center gap-3">
+          <button type="button" onClick={toggleLanguage} aria-label={language === "ru" ? "Switch to English" : "Переключить на русский"} className="rounded-lg border border-white/20 px-3 py-2 text-sm font-semibold focus-visible:outline-purple sm:hidden">
+            {language === "ru" ? "EN" : "RU"}
+          </button>
           <a href={cvHref} download className="hidden rounded-lg bg-white/8 px-4 py-2 text-base font-semibold text-white/80 transition hover:bg-purple/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple active:bg-purple/20 sm:inline-flex">
             ↓ CV
           </a>
