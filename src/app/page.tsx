@@ -229,32 +229,34 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1800px] px-6 py-8 sm:px-10 lg:px-14">
+      <section id="telegram-channel" className="mx-auto max-w-[1800px] scroll-mt-16 px-6 py-8 sm:px-10 lg:px-14">
         <a
           href="https://t.me/RodbergDesign"
           target="_blank"
           rel="noreferrer"
-          className="group relative block overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#1d1d1d]/80 p-7 transition hover:border-purple/50 hover:bg-[#242024]/80 sm:p-9"
+          className="group relative block overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#1d1d1d]/80 p-5 transition hover:border-purple/50 hover:bg-[#242024]/80 focus-visible:outline-purple sm:p-7 md:p-9"
         >
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-2/3 transition duration-500 group-hover:scale-[1.03]">
-            <Image
-              src={withBasePath("/rodberg-design-channel.png")}
-              alt=""
-              fill
-              sizes="67vw"
-              className="object-cover object-center opacity-70 [mask-image:linear-gradient(to_right,transparent_0%,transparent_22%,black_48%,black_100%)]"
-            />
-          </div>
-          <div className="relative z-10 max-w-[42%]">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-purple">{t.channel.eyebrow}</p>
-            <div className="mt-5">
-              <h2 className="text-[clamp(1.6rem,2.45vw,2.35rem)] font-semibold leading-tight tracking-[-0.03em]">{t.channel.title}</h2>
-              <p className="mt-4 text-lg leading-8 text-white/62">{t.channel.text}</p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="relative z-10 text-xs font-semibold uppercase tracking-[0.16em] text-pink-400 md:text-sm">{t.channel.eyebrow}</p>
+            <div className="pointer-events-none relative size-14 shrink-0 overflow-hidden rounded-lg md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-2/3 md:rounded-none">
+              <Image
+                src={withBasePath("/rodberg-design-channel.png")}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 67vw, 56px"
+                className="object-cover md:opacity-70 md:[mask-image:linear-gradient(to_right,transparent_0%,transparent_22%,black_48%,black_100%)]"
+              />
             </div>
           </div>
-          <span className="absolute bottom-7 right-7 z-10 text-right text-lg font-semibold text-white transition group-hover:text-purple sm:bottom-9 sm:right-9">
-            {t.channel.link} →
-          </span>
+          <div className="relative mt-3 grid gap-5 md:mt-5 md:grid-cols-[42%_1fr] md:items-end">
+            <div>
+              <h2 className="text-balance text-[clamp(1.6rem,2.45vw,2.35rem)] font-semibold leading-tight tracking-[-0.03em]">{t.channel.title}</h2>
+              <p className="mt-3 text-base leading-relaxed text-white/75 md:mt-4 md:text-lg md:leading-8">{t.channel.text}</p>
+            </div>
+            <span className="flex items-baseline justify-between gap-2 border-t border-white/15 pt-4 font-semibold text-white transition group-hover:text-pink-400 md:justify-self-end md:border-0 md:pt-0 md:text-lg">
+              {t.channel.link} <span aria-hidden="true">→</span>
+            </span>
+          </div>
         </a>
       </section>
 
