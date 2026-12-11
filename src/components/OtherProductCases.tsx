@@ -1,30 +1,37 @@
 "use client";
 
-import { ProjectCard } from "@/components/ProjectCard";
-import { productProjects } from "@/data/projects";
+import Image from "next/image";
+import Link from "next/link";
+import { SectionHeader } from "@/components/SectionHeader";
+import { projects } from "@/data/projects";
 import { useLanguage } from "@/lib/language";
+import { withBasePath } from "@/lib/paths";
 
-type OtherProductCasesProps = {
-  currentSlug: string;
-};
-
-export function OtherProductCases({ currentSlug }: OtherProductCasesProps) {
+export function OtherProductCases({ currentSlug }: { currentSlug: string }) {
   const { language } = useLanguage();
-  const otherProjects = productProjects.filter((project) => project.slug !== currentSlug);
-
-  if (!otherProjects.length) {
-    return null;
-  }
-
+  const ru = language === "ru";
   return (
-    <section className="mx-auto max-w-[1800px] px-6 py-20 sm:px-10 lg:px-14">
-      <div className="mb-12 flex items-end justify-between gap-6">
-        <h2 className="text-[clamp(1.6rem,2.45vw,2.4rem)] font-normal leading-none tracking-[-0.038em]">{language === "ru" ? "Другие продуктовые кейсы" : "Other product cases"}</h2>
-      </div>
-      <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-        {otherProjects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
+    <section className="pc-related">
+      <SectionHeader title={ru ? "Другие кейсы" : "Other cases"} />
+      <ul className="pc-related-list">
+        {projects.filter(project => project.slug !== currentSlug).map(project => {
+          const local = { ...project, ...project.i18n?.[language] };
+          return <li key={project.slug}>
+            <Link href={`/projects/${project.slug}`} className="pc-related-row">
+              <span className="pc-related-thumb"><Image src={withBasePath(project.previewImage)} alt="" fill sizes="128px" /></span>
+              <div>
+                <span className="pc-kicker">{local.year}</span>
+                <h3>{local.shortTitle}</h3>
+                <p>{project.cardSummary[language]}</p>
+              </div>
+              <span aria-hidden="true" className="pc-related-arrow">→</span>
+            </Link>
+          </li>;
+        })}
+      </ul>
+      <div className="pc-related-foot">
+        <Link className="pc-link" href="/#product-cases">{ru ? "Все кейсы" : "All cases"}</Link>
+        <Link className="pc-link" href="/#contact">{ru ? "Связаться с Вадимом" : "Contact Vadim"}</Link>
       </div>
     </section>
   );

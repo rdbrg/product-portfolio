@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import "@fontsource-variable/manrope";
 import { Navbar } from "@/components/Navbar";
 import { BackToTopLink } from "@/components/BackToTopLink";
 import { LanguageProvider } from "@/lib/language";
 import { withBasePath } from "@/lib/paths";
 import "./globals.css";
+import "./project-cases.css";
 
-const inter = Inter({ subsets: ["latin", "cyrillic"], variable: "--font-inter" });
 const siteUrl = "https://rdbrg.github.io/product-portfolio";
 const title = "Вадим Родберг | Senior Product Designer";
 const description =
@@ -48,13 +48,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru">
-      <body id="top" className={inter.className}>
+      <body id="top">
         <LanguageProvider>
-          <div className="relative isolate min-h-screen bg-[#111111]">
-            <Navbar />
-            <div className="relative z-10">{children}</div>
-            <BackToTopLink />
-          </div>
+          <Navbar />
+          <div id="content" tabIndex={-1}>{children}</div>
+          <BackToTopLink />
         </LanguageProvider>
       </body>
     </html>

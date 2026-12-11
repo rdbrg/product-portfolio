@@ -7,7 +7,6 @@ export type Language = "ru" | "en";
 type LanguageContextValue = {
   language: Language;
   setLanguage: (language: Language) => void;
-  toggleLanguage: () => void;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
@@ -25,14 +24,15 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language;
-    window.localStorage.setItem("portfolio-language", language);
   }, [language]);
 
   const value = useMemo<LanguageContextValue>(
     () => ({
       language,
-      setLanguage: setLanguageState,
-      toggleLanguage: () => setLanguageState((current) => (current === "ru" ? "en" : "ru")),
+      setLanguage(next) {
+        window.localStorage.setItem("portfolio-language", next);
+        setLanguageState(next);
+      },
     }),
     [language],
   );

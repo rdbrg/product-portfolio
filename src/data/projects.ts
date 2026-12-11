@@ -164,7 +164,7 @@ export const projects: Project[] = [
       },
     },
     screens: 1,
-    previewImage: "/screens/превью росско.png",
+    previewImage: "/screens/cover-rossko.webp",
     cardSummary: {
       ru: "Как сотруднику исправить отклонённый документ и безопасно отправить его повторно.",
       en: "How staff can correct a rejected document and safely resubmit it.",
@@ -313,7 +313,7 @@ export const projects: Project[] = [
       },
     },
     screens: 2,
-    previewImage: "/screens/bazis/Главная страница.png",
+    previewImage: "/screens/cover-bazis.webp",
     cardSummary: {
       ru: "Первая версия B2B-маркетплейса: закупка оборудования, работа менеджера и кабинет поставщика.",
       en: "The first release of a B2B marketplace: equipment purchasing, order operations and a supplier workspace.",
@@ -492,7 +492,7 @@ export const projects: Project[] = [
       },
     },
     screens: 2,
-    previewImage: "/screens/aromatnymir/Главная страница.png",
+    previewImage: "/screens/cover-aromatny-mir.webp",
     cardSummary: {
       ru: "A/B-тест каталога и карточки товара: как цена, наличие и самовывоз влияют на добавление в корзину.",
       en: "A catalogue and product-page A/B test: how price, availability and pickup information affect add-to-cart decisions.",
@@ -571,7 +571,7 @@ export const projects: Project[] = [
   },
   {
     slug: "slabaem-musicians-platform",
-    previewImage: "/screens/превью_слабаем.png",
+    previewImage: "/screens/cover-slabaem.webp",
     cardSummary: {
       ru: "Платная подписка в сервисе поиска музыкантов: что оставить бесплатным и за что предложить платить.",
       en: "A subscription for a musician discovery service: what stays free and what is worth paying for.",

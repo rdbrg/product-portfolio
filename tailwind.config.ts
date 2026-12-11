@@ -9,16 +9,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#F6F2EA",
-        ink: "#171717",
-        muted: "#6F675D",
-        line: "#DED6C9",
-        accent: "#DB2777",
-        blue: "#3B5BDB",
-        purple: "#DB2777",
+        paper: "var(--paper)",
+        ink: "var(--ink)",
+        muted: "var(--muted)",
+        line: "var(--line)",
+        accent: "var(--accent)",
+        surface: "var(--surface)",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
+        sans: ['"Manrope Variable"', "Arial", "sans-serif"],
       },
       boxShadow: {
         soft: "0 18px 60px rgba(23, 23, 23, 0.08)",

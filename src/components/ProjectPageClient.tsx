@@ -1,128 +1,84 @@
 "use client";
 
-import { BasisTelecomCase } from "@/components/BasisTelecomCase";
+import Link from "next/link";
 import { AromatnyMirCase } from "@/components/AromatnyMirCase";
-import { CaseSection } from "@/components/CaseSection";
-import { ProjectArtifacts } from "@/components/ProjectArtifacts";
+import { BasisTelecomCase } from "@/components/BasisTelecomCase";
+import { ProjectNarrative } from "@/components/CaseSection";
 import { OtherProductCases } from "@/components/OtherProductCases";
+import { CaseImageViewer, ProjectArtifacts } from "@/components/ProjectArtifacts";
 import { SlabaemPlusCase } from "@/components/SlabaemPlusCase";
 import type { Project } from "@/data/projects";
 import { useLanguage } from "@/lib/language";
 
-type ProjectPageClientProps = {
-  project: Project;
+const outcomes: Record<string, { ru: string; en: string }> = {
+  "rossko-enterprise-services": {
+    ru: "Единая модель ролей, статусов и ошибок для внутренних сервисов. Эффект оценён качественно.",
+    en: "One model of roles, statuses and errors across internal services. The evidence is qualitative.",
+  },
+  "basis-telecom-marketplace": {
+    ru: "Запущены маркетплейс, бэкофис и кабинет продавца. Рекламу оставили за рамками MVP.",
+    en: "The marketplace, back office and seller workspace shipped. Advertising stayed outside the MVP.",
+  },
+  "aromatny-mir-ecommerce": {
+    ru: "В 14-дневном A/B-тесте конверсия из карточки товара в корзину выросла на 12,4 процентного пункта.",
+    en: "In a 14-day A/B test, product-page to add-to-cart conversion rose by 12.4 percentage points.",
+  },
+  "slabaem-musicians-platform": {
+    ru: "49 оплат Plus за первые два месяца. Это ранний сигнал спроса, а не оценка долгосрочного удержания.",
+    en: "49 Plus payments in the first two months. An early sign of demand, not a measure of long-term retention.",
+  },
 };
 
-export function ProjectPageClient({ project }: ProjectPageClientProps) {
+export function ProjectPageClient({ project }: { project: Project }) {
   const { language } = useLanguage();
-  const localizedProject = { ...project, ...(project.i18n?.[language] ?? {}) };
-
-  if (project.slug === "slabaem-musicians-platform") {
-    return (
-      <main className="min-h-screen text-[#f5f2ee]">
-        <div className="relative z-10">
-        <ProjectHeader project={project} localizedProject={localizedProject} />
-        <SlabaemPlusCase />
-        <OtherProductCases currentSlug={project.slug} />
-        </div>
-      </main>
-    );
-  }
-
-  if (project.slug === "basis-telecom-marketplace") {
-    return (
-      <main className="min-h-screen text-[#f5f2ee]">
-        <div className="relative z-10">
-        <ProjectHeader project={project} localizedProject={localizedProject} />
-        <BasisTelecomCase />
-        <OtherProductCases currentSlug={project.slug} />
-        </div>
-      </main>
-    );
-  }
-
-  if (project.slug === "aromatny-mir-ecommerce") {
-    return (
-      <main className="min-h-screen text-[#f5f2ee]">
-        <div className="relative z-10">
-        <ProjectHeader project={project} localizedProject={localizedProject} />
-        <AromatnyMirCase project={project} />
-        <OtherProductCases currentSlug={project.slug} />
-        </div>
-      </main>
-    );
+  const ru = language === "ru";
+  const local = { ...project, ...project.i18n?.[language] };
+  let story;
+  switch (project.slug) {
+    case "slabaem-musicians-platform": story = <SlabaemPlusCase />; break;
+    case "basis-telecom-marketplace": story = <BasisTelecomCase />; break;
+    case "aromatny-mir-ecommerce": story = <AromatnyMirCase project={local} />; break;
+    default:
+      story = <>
+        <ProjectArtifacts project={local} />
+        <ProjectNarrative study={local.caseStudy} figures={project.slug === "rossko-enterprise-services" ? {
+          cjm: { src: "/screens/cjm-regulated-task-flow.png", title: ru ? "CJM регламентированной операции" : "Regulated task CJM" },
+        } : undefined} />
+      </>;
   }
 
   return (
-    <main className="min-h-screen text-[#f5f2ee]">
-      <div className="relative z-10">
-      <ProjectHeader project={project} localizedProject={localizedProject} />
-
-      <section className="mx-auto max-w-[1800px] px-6 sm:px-10 lg:px-14">
-        <ProjectArtifacts project={localizedProject} />
-      </section>
-
-      <section className="mx-auto max-w-[1800px] px-6 pb-24 sm:px-10 lg:px-14">
-        <CaseSection title={language === "ru" ? "Контекст" : "Context"} items={localizedProject.caseStudy.context} />
-        <CaseSection title={language === "ru" ? "Роль" : "Role"} items={localizedProject.caseStudy.role} columns />
-        <CaseSection title={language === "ru" ? "Проблема со стороны пользователей" : "User Problem"} items={localizedProject.caseStudy.problemUser} />
-        <CaseSection title={language === "ru" ? "Проблема со стороны бизнеса" : "Business Problem"} items={localizedProject.caseStudy.problemBusiness} />
-        <CaseSection title={language === "ru" ? "Исследования и инсайты" : "Research and Insights"} items={localizedProject.caseStudy.research} />
-        {localizedProject.caseStudy.cjm ? (
-          <CaseSection
-            title={language === "ru" ? "CJM и улучшение UX" : "CJM and UX Improvement"}
-            items={localizedProject.caseStudy.cjm}
-            image={project.slug === "rossko-enterprise-services" ? { src: "/screens/cjm-regulated-task-flow.png", alt: language === "ru" ? "CJM регламентированной операции" : "Regulated Task CJM" } : undefined}
-          />
-        ) : null}
-        <CaseSection title={language === "ru" ? "Гипотеза" : "Hypothesis"} items={localizedProject.caseStudy.hypothesis} />
-        <CaseSection title={language === "ru" ? "Решение" : "Solution"} items={localizedProject.caseStudy.solution} columns />
-        <CaseSection title={language === "ru" ? "Проверка" : "Validation"} items={localizedProject.caseStudy.validation} />
-        <CaseSection title={language === "ru" ? "Результаты" : "Results"} items={localizedProject.caseStudy.results} />
-        <CaseSection title={language === "ru" ? "Дополнительные инсайты" : "Additional Insights"} items={localizedProject.caseStudy.insights} />
-        <CaseSection title={language === "ru" ? "Вывод" : "Conclusion"} items={localizedProject.caseStudy.conclusion} />
-      </section>
-      <OtherProductCases currentSlug={project.slug} />
+    <main className="pc-page">
+      <div className="page-grid">
+        <header className="pc-hero">
+          <div className="pc-topline">
+            <Link href="/#product-cases" className="pc-link"><span aria-hidden="true">← </span>{ru ? "Все кейсы" : "All cases"}</Link>
+            <p className="pc-kicker">{local.company} / {local.year}</p>
+          </div>
+          <div className="pc-hero-grid">
+            <div>
+              <h1>{local.title}</h1>
+              <p className="pc-deck">{project.cardSummary[language]}</p>
+            </div>
+            <dl className="pc-facts">
+              <div><dt>{ru ? "Результат" : "Outcome"}</dt><dd>{outcomes[project.slug]?.[language] ?? local.result}</dd></div>
+              <div><dt>{ru ? "Моя роль" : "My role"}</dt><dd>{local.role}</dd></div>
+              <div><dt>{ru ? "Сфера" : "Industry"}</dt><dd>{local.industry}</dd><dd className="pc-tags">{local.tags.join(" · ")}</dd></div>
+              {local.website && <div><dt>{ru ? "Сайт проекта" : "Project website"}</dt><dd>
+                <a className="pc-link" href={local.website} target="_blank" rel="noreferrer">{new URL(local.website).hostname.replace(/^www\./, "")} <span aria-hidden="true">↗</span></a>
+              </dd></div>}
+            </dl>
+          </div>
+          <nav className="pc-jumps" aria-label={ru ? "Навигация по кейсу" : "Case navigation"}>
+            <span className="pc-kicker">{ru ? "В кейсе" : "In this case"}</span>
+            <a href="#case-decision" className="pc-link">{ru ? "Решение" : "Decision"}</a>
+            <a href="#case-evidence" className="pc-link">{ru ? "Материалы" : "Evidence"}</a>
+            <a href="#case-results" className="pc-link">{ru ? "Результаты" : "Results"}</a>
+          </nav>
+        </header>
+        <CaseImageViewer key={project.slug}>{story}</CaseImageViewer>
+        <OtherProductCases currentSlug={project.slug} />
       </div>
     </main>
-  );
-}
-
-function ProjectHeader({ project, localizedProject }: { project: Project; localizedProject: Project }) {
-  return (
-    <section className="mx-auto max-w-[1800px] px-6 pb-14 pt-40 sm:px-10 lg:px-14">
-      <div className="flex flex-wrap gap-3 text-lg font-semibold text-white/45">
-        <span>{localizedProject.company}</span>
-        <span>·</span>
-        <span>{localizedProject.industry}</span>
-        <span>·</span>
-        <span>{localizedProject.year}</span>
-      </div>
-
-      <div className="mt-5 flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-        <h1 className="max-w-6xl text-[1.6rem] font-normal leading-[1.06] tracking-[-0.04em] sm:text-[2.35rem]">
-          {localizedProject.title}
-        </h1>
-
-        {project.website ? (
-          <a
-            href={project.website}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex w-fit items-center rounded-full border border-white/15 bg-white/8 px-5 py-3 text-base font-semibold text-white/75 transition hover:border-purple/60 hover:bg-purple/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple lg:mt-1"
-          >
-            {new URL(project.website).hostname.replace(/^www\./, "")}
-          </a>
-        ) : null}
-      </div>
-
-      <div className="mt-8 flex flex-wrap gap-2">
-        {localizedProject.tags.map((tag) => (
-          <span key={tag} className="rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white/60">
-            {tag}
-          </span>
-        ))}
-      </div>
-    </section>
   );
 }

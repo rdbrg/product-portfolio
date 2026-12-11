@@ -1,56 +1,92 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { SectionHeader } from "@/components/SectionHeader";
 import type { Project } from "@/data/projects";
 import { useLanguage } from "@/lib/language";
 import { withBasePath } from "@/lib/paths";
 
-export function ProjectArtifacts({ project }: { project: Project }) {
+export type CaseImage = { src: string; title: string; description?: string };
+
+const PreviewContext = createContext<((image: CaseImage, opener: HTMLButtonElement) => void) | null>(null);
+
+export function CaseImageViewer({ children }: { children: ReactNode }) {
   const { language } = useLanguage();
+  const ru = language === "ru";
   const dialog = useRef<HTMLDialogElement>(null);
-  const [preview, setPreview] = useState<{ title: string; src: string } | null>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const [image, setImage] = useState<CaseImage | null>(null);
 
   useEffect(() => {
-    if (preview) dialog.current?.showModal();
-  }, [preview]);
+    if (image && dialog.current && !dialog.current.open) dialog.current.showModal();
+  }, [image]);
 
+  return (
+    <PreviewContext.Provider value={(nextImage, button) => {
+      opener.current = button;
+      setImage(nextImage);
+    }}>
+      {children}
+      <dialog className="pc-dialog" ref={dialog} aria-labelledby="pc-preview-title"
+        onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
+        onClose={() => {
+          setImage(null);
+          opener.current?.focus({ preventScroll: true });
+        }}>
+        {image && (
+          <div className="pc-dialog-inner">
+            <div className="pc-dialog-head">
+              <p id="pc-preview-title">{image.title}</p>
+              <button type="button" className="pc-link" onClick={() => dialog.current?.close()}>{ru ? "Закрыть" : "Close"}</button>
+            </div>
+            <Image src={withBasePath(image.src)} alt={image.title} width={1800} height={1000} className="pc-dialog-image" />
+            <div className="pc-dialog-foot">
+              {image.description && <p>{image.description}</p>}
+              <a className="pc-link" href={withBasePath(image.src)} target="_blank" rel="noreferrer">
+                {ru ? "Открыть оригинал в новой вкладке" : "Open full-size image in a new tab"} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        )}
+      </dialog>
+    </PreviewContext.Provider>
+  );
+}
+
+export function CaseFigure({ src, title, description }: CaseImage) {
+  const { language } = useLanguage();
+  const open = useContext(PreviewContext);
+  const enlarge = language === "ru" ? "Увеличить" : "Enlarge";
+  if (!open) throw new Error("CaseFigure requires CaseImageViewer");
+
+  return (
+    <figure className="pc-figure">
+      <button type="button" className="pc-plate" aria-haspopup="dialog" aria-label={`${enlarge}: ${title}`}
+        onClick={event => open({ src, title, description }, event.currentTarget)}>
+        <Image src={withBasePath(src)} alt="" fill sizes="(min-width: 960px) 45vw, 100vw" />
+        <span className="pc-enlarge" aria-hidden="true">{enlarge} +</span>
+      </button>
+      <figcaption>
+        {description ? <><strong>{title}</strong><span>{description}</span></> : title}
+      </figcaption>
+    </figure>
+  );
+}
+
+export function ProjectArtifacts({ project }: { project: Project }) {
+  const { language } = useLanguage();
   if (!project.artifacts?.length) return null;
 
   return (
-    <section className="pb-12">
-      {project.screensIntro && <p className="mb-7 max-w-4xl text-lg leading-8 text-white/75">{project.screensIntro}</p>}
-      <div className="grid gap-6 md:grid-cols-2">
-        {project.artifacts.map((artifact) => {
+    <section className="pc-artifacts" id="case-evidence">
+      <SectionHeader title={language === "ru" ? "Рабочие материалы" : "Working materials"} description={project.screensIntro} />
+      <div className="pc-gallery">
+        {project.artifacts.map(artifact => {
           const { title, subtitle } = { ...artifact, ...artifact.i18n?.[language] };
-          const src = withBasePath(artifact.image);
-
-          return (
-            <figure key={src}>
-              <button type="button" aria-label={`${language === "ru" ? "Увеличить" : "Enlarge"}: ${title}`} onClick={() => setPreview({ title, src })} className="relative block aspect-[2/1] w-full cursor-zoom-in overflow-hidden rounded-lg border border-white/15 focus-visible:outline-purple">
-                <Image src={src} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="origin-[35%_40%] scale-[1.35] object-cover" />
-                <span className="absolute bottom-3 right-3 rounded bg-black/80 px-2.5 py-1 text-sm text-white">{language === "ru" ? "Увеличить" : "Enlarge"}</span>
-              </button>
-              <figcaption className="mt-4">
-                <p className="text-xl font-semibold">{title}</p>
-                <p className="mt-1 leading-relaxed text-white/70">{subtitle}</p>
-              </figcaption>
-            </figure>
-          );
+          return <CaseFigure key={artifact.image} src={artifact.image} title={title} description={subtitle} />;
         })}
       </div>
-      <dialog ref={dialog} aria-labelledby="artifact-title" onClose={() => setPreview(null)} onClick={(event) => {
-        if (event.target === dialog.current) dialog.current.close();
-      }} className="max-h-[90dvh] w-[min(94vw,90rem)] max-w-none overflow-auto rounded-xl bg-[#191919] p-0 text-white backdrop:bg-black/85">
-        {preview && <div className="p-4 sm:p-6">
-          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-            <p id="artifact-title" className="font-semibold">{preview.title}</p>
-            <button type="button" onClick={() => dialog.current?.close()} className="rounded px-3 py-2 text-sm underline focus-visible:outline-purple">{language === "ru" ? "Закрыть" : "Close"}</button>
-          </div>
-          <Image src={preview.src} alt={preview.title} width={1800} height={900} className="mx-auto h-auto max-h-[62dvh] w-auto max-w-full object-contain" />
-          <a href={preview.src} target="_blank" rel="noreferrer" className="mt-4 inline-block rounded py-2 text-sm underline underline-offset-4 focus-visible:outline-purple">{language === "ru" ? "Открыть оригинал в новой вкладке" : "Open full-size image in a new tab"}</a>
-        </div>}
-      </dialog>
     </section>
   );
 }
